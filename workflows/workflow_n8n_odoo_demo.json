@@ -89,7 +89,7 @@
         0
       ],
       "parameters": {
-        "jsCode": "\nconst f = $input.first().json;\nconst full_name = String(f['Nom complet'] ?? '').trim();\nconst email = String(f['E-mail'] ?? '').trim().toLowerCase();\nconst company = String(f['Entreprise'] ?? '').trim();\nconst service = String(f['Service demandé'] ?? '');\nconst raw = f['Budget estimé (DH)'];\nconst budget_mad = Number(raw);\nconst urgency = f['Urgence'];\nif (!full_name || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) throw new Error('Nom ou e-mail invalide');\nif (raw === '' || raw == null || !Number.isFinite(budget_mad) || budget_mad < 0) throw new Error('Budget invalide');\nif (!['IA','Développement web','Application mobile','Conseil'].includes(service)) throw new Error('Service invalide');\nif (!['Urgent','Normal'].includes(urgency)) throw new Error('Urgence invalide');\nif (!f.submittedAt) throw new Error('Horodatage de soumission absent');\nreturn [{json:{submission_id: 'form-' + f.submittedAt + ':' + email, received_at: new Date(f.submittedAt).toISOString(),\nfull_name, email, company, service, budget_mad, urgent:urgency==='Urgent', source:'formulaire web'}}];\n"
+        "jsCode": "function category(score) {\n  return score >= 70 ? 'Chaud' : score >= 40 ? 'Tiède' : 'Froid';\n}\nfunction scoreLead(lead) {\n  const breakdown = {\n    budget: lead.budget_mad >= 10000 ? 40 : 0,\n    urgency: lead.urgent === true ? 30 : 0,\n    service: ['IA', 'Développement web'].includes(lead.service) ? 20 : 0,\n    company: lead.company.trim() ? 10 : 0,\n  };\n  const score = Object.values(breakdown).reduce((a, b) => a + b, 0);\n  return { score, category: category(score), breakdown };\n}\nfunction normalizeSubmission(form) {\n  const clean = (value) => {\n    const text = String(value ?? '');\n    if (/[\\x00-\\x1f\\x7f]/.test(text)) throw new Error('Caractère de contrôle interdit');\n    return text.trim().replace(/\\s+/g, ' ');\n  };\n  const full_name = clean(form['Nom complet']);\n  const email = clean(form['E-mail']).toLowerCase();\n  const company = clean(form['Entreprise']);\n  const service = clean(form['Service demandé']);\n  const rawBudget = form['Budget estimé (DH)'];\n  const budget_mad = Number(rawBudget);\n  const urgency = clean(form['Urgence']);\n  const submittedAt = form.submittedAt;\n  const received = new Date(submittedAt);\n\n  if (!full_name || full_name.length > 200) {\n    throw new Error('Nom invalide');\n  }\n  if (email.length > 254 || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {\n    throw new Error('E-mail invalide');\n  }\n  if (company.length > 200) {\n    throw new Error('Entreprise invalide');\n  }\n  if (rawBudget === '' || rawBudget == null || !Number.isFinite(budget_mad) || budget_mad < 0 || budget_mad > 1e12) {\n    throw new Error('Budget invalide');\n  }\n  if (!['IA', 'Développement web', 'Application mobile', 'Conseil'].includes(service)) {\n    throw new Error('Service invalide');\n  }\n  if (!['Urgent', 'Normal'].includes(urgency)) {\n    throw new Error('Urgence invalide');\n  }\n  if (typeof submittedAt !== 'string' || !/^\\d{4}-\\d{2}-\\d{2}T/.test(submittedAt) || !Number.isFinite(received.getTime())) {\n    throw new Error('Horodatage de soumission invalide');\n  }\n  return {\n    submission_id: 'form-' + submittedAt + ':' + email,\n    received_at: received.toISOString(),\n    full_name, email, company, service, budget_mad,\n    urgent: urgency === 'Urgent',\n    source: 'formulaire web'\n  };\n}\n\nreturn [{json:normalizeSubmission($input.first().json)}];"
       }
     },
     {
@@ -171,7 +171,7 @@
         0
       ],
       "parameters": {
-        "jsCode": "function category(score) {\n  return score >= 70 ? 'Chaud' : score >= 40 ? 'Tiède' : 'Froid';\n}\nfunction scoreLead(lead) {\n  const breakdown = {\n    budget: lead.budget_mad >= 10000 ? 40 : 0,\n    urgency: lead.urgent === true ? 30 : 0,\n    service: ['IA', 'Développement web'].includes(lead.service) ? 20 : 0,\n    company: lead.company.trim() ? 10 : 0,\n  };\n  const score = Object.values(breakdown).reduce((a, b) => a + b, 0);\n  return { score, category: category(score), breakdown };\n}\n\nconst lead = $('Valider et normaliser').first().json; return [{json:{...lead, lead_id:$input.first().json.id, ...scoreLead(lead)}}];"
+        "jsCode": "function category(score) {\n  return score >= 70 ? 'Chaud' : score >= 40 ? 'Tiède' : 'Froid';\n}\nfunction scoreLead(lead) {\n  const breakdown = {\n    budget: lead.budget_mad >= 10000 ? 40 : 0,\n    urgency: lead.urgent === true ? 30 : 0,\n    service: ['IA', 'Développement web'].includes(lead.service) ? 20 : 0,\n    company: lead.company.trim() ? 10 : 0,\n  };\n  const score = Object.values(breakdown).reduce((a, b) => a + b, 0);\n  return { score, category: category(score), breakdown };\n}\nfunction normalizeSubmission(form) {\n  const clean = (value) => {\n    const text = String(value ?? '');\n    if (/[\\x00-\\x1f\\x7f]/.test(text)) throw new Error('Caractère de contrôle interdit');\n    return text.trim().replace(/\\s+/g, ' ');\n  };\n  const full_name = clean(form['Nom complet']);\n  const email = clean(form['E-mail']).toLowerCase();\n  const company = clean(form['Entreprise']);\n  const service = clean(form['Service demandé']);\n  const rawBudget = form['Budget estimé (DH)'];\n  const budget_mad = Number(rawBudget);\n  const urgency = clean(form['Urgence']);\n  const submittedAt = form.submittedAt;\n  const received = new Date(submittedAt);\n\n  if (!full_name || full_name.length > 200) {\n    throw new Error('Nom invalide');\n  }\n  if (email.length > 254 || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {\n    throw new Error('E-mail invalide');\n  }\n  if (company.length > 200) {\n    throw new Error('Entreprise invalide');\n  }\n  if (rawBudget === '' || rawBudget == null || !Number.isFinite(budget_mad) || budget_mad < 0 || budget_mad > 1e12) {\n    throw new Error('Budget invalide');\n  }\n  if (!['IA', 'Développement web', 'Application mobile', 'Conseil'].includes(service)) {\n    throw new Error('Service invalide');\n  }\n  if (!['Urgent', 'Normal'].includes(urgency)) {\n    throw new Error('Urgence invalide');\n  }\n  if (typeof submittedAt !== 'string' || !/^\\d{4}-\\d{2}-\\d{2}T/.test(submittedAt) || !Number.isFinite(received.getTime())) {\n    throw new Error('Horodatage de soumission invalide');\n  }\n  return {\n    submission_id: 'form-' + submittedAt + ':' + email,\n    received_at: received.toISOString(),\n    full_name, email, company, service, budget_mad,\n    urgent: urgency === 'Urgent',\n    source: 'formulaire web'\n  };\n}\n\nconst lead = $('Valider et normaliser').first().json; return [{json:{...lead, lead_id:$input.first().json.id, ...scoreLead(lead)}}];"
       }
     },
     {
@@ -317,8 +317,7 @@
           "id": "smartdigital-smtp",
           "name": "SmartDigital SMTP local"
         }
-      },
-      "webhookId": "69197899-ecb3-443a-8649-a3190815cd56"
+      }
     },
     {
       "id": "67a3b0af-0739-5d53-a7ed-1d62d2d71785",
@@ -467,8 +466,7 @@
           "id": "smartdigital-smtp",
           "name": "SmartDigital SMTP local"
         }
-      },
-      "webhookId": "bf23256f-125b-4608-ab1a-bd47711a4001"
+      }
     },
     {
       "id": "4a1df6b8-bd0e-5d31-8ad4-4923aa010825",
@@ -575,8 +573,7 @@
           "name": "SmartDigital SMTP local"
         }
       },
-      "onError": "continueErrorOutput",
-      "webhookId": "0ba792f3-c463-4fe2-9833-396f1773a220"
+      "onError": "continueErrorOutput"
     },
     {
       "id": "edf03e5b-54e7-5357-b5a1-ad8904ddcf1a",
@@ -813,12 +810,12 @@
       ]
     }
   },
+  "active": false,
   "settings": {
     "executionOrder": "v1",
     "timezone": "Africa/Casablanca",
-    "saveDataSuccessExecution": "all",
-    "saveDataErrorExecution": "all"
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none"
   },
-  "active": false,
   "pinData": {}
 }
