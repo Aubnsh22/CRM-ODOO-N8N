@@ -1,0 +1,824 @@
+{
+  "id": "smartdigital-demo",
+  "name": "SmartDigital — Démonstration 1 minute",
+  "nodes": [
+    {
+      "id": "9e03ce35-e235-584f-bc5a-502f267d8234",
+      "name": "Demande de devis",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "path": "smartdigital-demo",
+        "formTitle": "Votre projet avec SmartDigital",
+        "formDescription": "Décrivez votre besoin pour recevoir un accompagnement personnalisé.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Nom complet",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "E-mail",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Entreprise"
+            },
+            {
+              "fieldLabel": "Service demandé",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "IA"
+                  },
+                  {
+                    "option": "Développement web"
+                  },
+                  {
+                    "option": "Application mobile"
+                  },
+                  {
+                    "option": "Conseil"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Budget estimé (DH)",
+              "fieldType": "number",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Urgence",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Urgent"
+                  },
+                  {
+                    "option": "Normal"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "responseMode": "onReceived",
+        "options": {
+          "buttonLabel": "Envoyer ma demande"
+        }
+      },
+      "webhookId": "smartdigital-demo"
+    },
+    {
+      "id": "e7a4f15c-9b9d-5bc5-afe6-5af019b427be",
+      "name": "Valider et normaliser",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "jsCode": "\nconst f = $input.first().json;\nconst full_name = String(f['Nom complet'] ?? '').trim();\nconst email = String(f['E-mail'] ?? '').trim().toLowerCase();\nconst company = String(f['Entreprise'] ?? '').trim();\nconst service = String(f['Service demandé'] ?? '');\nconst raw = f['Budget estimé (DH)'];\nconst budget_mad = Number(raw);\nconst urgency = f['Urgence'];\nif (!full_name || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) throw new Error('Nom ou e-mail invalide');\nif (raw === '' || raw == null || !Number.isFinite(budget_mad) || budget_mad < 0) throw new Error('Budget invalide');\nif (!['IA','Développement web','Application mobile','Conseil'].includes(service)) throw new Error('Service invalide');\nif (!['Urgent','Normal'].includes(urgency)) throw new Error('Urgence invalide');\nif (!f.submittedAt) throw new Error('Horodatage de soumission absent');\nreturn [{json:{submission_id: 'form-' + f.submittedAt + ':' + email, received_at: new Date(f.submittedAt).toISOString(),\nfull_name, email, company, service, budget_mad, urgent:urgency==='Urgent', source:'formulaire web'}}];\n"
+      }
+    },
+    {
+      "id": "bf721750-387c-5c70-8801-ef6d360b0efe",
+      "name": "Créer ou retrouver le lead",
+      "type": "n8n-nodes-base.odoo",
+      "typeVersion": 1,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "resource": "custom",
+        "customResource": "crm.lead",
+        "operation": "create",
+        "fieldsToCreateOrUpdate": {
+          "fields": [
+            {
+              "fieldName": "name",
+              "fieldValue": "={{ $json.full_name + ' - ' + $json.service }}"
+            },
+            {
+              "fieldName": "type",
+              "fieldValue": "lead"
+            },
+            {
+              "fieldName": "contact_name",
+              "fieldValue": "={{ $json.full_name }}"
+            },
+            {
+              "fieldName": "email_from",
+              "fieldValue": "={{ $json.email }}"
+            },
+            {
+              "fieldName": "partner_name",
+              "fieldValue": "={{ $json.company }}"
+            },
+            {
+              "fieldName": "sd_submission_id",
+              "fieldValue": "={{ $json.submission_id }}"
+            },
+            {
+              "fieldName": "sd_service",
+              "fieldValue": "={{ $json.service }}"
+            },
+            {
+              "fieldName": "sd_budget",
+              "fieldValue": "={{ $json.budget_mad }}"
+            },
+            {
+              "fieldName": "sd_urgent",
+              "fieldValue": "={{ $json.urgent }}"
+            },
+            {
+              "fieldName": "sd_source",
+              "fieldValue": "formulaire web"
+            },
+            {
+              "fieldName": "sd_received",
+              "fieldValue": "={{ $json.received_at.replace('T',' ').slice(0,19) }}"
+            }
+          ]
+        }
+      },
+      "credentials": {
+        "odooApi": {
+          "id": "smartdigital-odoo",
+          "name": "SmartDigital Odoo"
+        }
+      }
+    },
+    {
+      "id": "69cb1ebc-9eb3-5224-ae89-ddf88bd31d9a",
+      "name": "Enrichir et scorer",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        0
+      ],
+      "parameters": {
+        "jsCode": "function category(score) {\n  return score >= 70 ? 'Chaud' : score >= 40 ? 'Tiède' : 'Froid';\n}\nfunction scoreLead(lead) {\n  const breakdown = {\n    budget: lead.budget_mad >= 10000 ? 40 : 0,\n    urgency: lead.urgent === true ? 30 : 0,\n    service: ['IA', 'Développement web'].includes(lead.service) ? 20 : 0,\n    company: lead.company.trim() ? 10 : 0,\n  };\n  const score = Object.values(breakdown).reduce((a, b) => a + b, 0);\n  return { score, category: category(score), breakdown };\n}\n\nconst lead = $('Valider et normaliser').first().json; return [{json:{...lead, lead_id:$input.first().json.id, ...scoreLead(lead)}}];"
+      }
+    },
+    {
+      "id": "ac4c51a4-d5f6-57d5-aad6-0ebb12aab645",
+      "name": "Sauvegarder la qualification",
+      "type": "n8n-nodes-base.odoo",
+      "typeVersion": 1,
+      "position": [
+        960,
+        0
+      ],
+      "parameters": {
+        "resource": "custom",
+        "customResource": "crm.lead",
+        "operation": "update",
+        "fieldsToCreateOrUpdate": {
+          "fields": [
+            {
+              "fieldName": "sd_score",
+              "fieldValue": "={{ $json.score }}"
+            },
+            {
+              "fieldName": "sd_category",
+              "fieldValue": "={{ $json.category }}"
+            },
+            {
+              "fieldName": "sd_breakdown",
+              "fieldValue": "={{ JSON.stringify({points:$json.breakdown, budget_category:$json.budget_mad>=10000?'≥ 10 000 DH':'< 10 000 DH', family:['IA','Développement web'].includes($json.service)?'IA / Développement':'Autres services'}) }}"
+            },
+            {
+              "fieldName": "priority",
+              "fieldValue": "={{ $json.score>=70?'3':$json.score>=40?'2':'1' }}"
+            }
+          ]
+        },
+        "customResourceId": "={{ $json.lead_id }}"
+      },
+      "credentials": {
+        "odooApi": {
+          "id": "smartdigital-odoo",
+          "name": "SmartDigital Odoo"
+        }
+      }
+    },
+    {
+      "id": "bd5a4ce7-9f75-53be-b609-0fd556956d48",
+      "name": "Lire les envois existants",
+      "type": "n8n-nodes-base.odoo",
+      "typeVersion": 1,
+      "position": [
+        1200,
+        0
+      ],
+      "parameters": {
+        "resource": "custom",
+        "customResource": "crm.lead",
+        "operation": "get",
+        "customResourceId": "={{ $('Créer ou retrouver le lead').first().json.id }}",
+        "options": {
+          "fieldsList": [
+            "name",
+            "contact_name",
+            "email_from",
+            "active",
+            "probability",
+            "stage_id",
+            "sd_handled",
+            "sd_opt_out",
+            "sd_welcome_at",
+            "sd_notification_at",
+            "sd_followup_at",
+            "sd_service",
+            "sd_score",
+            "sd_category",
+            "sd_budget",
+            "sd_urgent",
+            "partner_name",
+            "sd_breakdown"
+          ]
+        }
+      },
+      "credentials": {
+        "odooApi": {
+          "id": "smartdigital-odoo",
+          "name": "SmartDigital Odoo"
+        }
+      }
+    },
+    {
+      "id": "1411ca72-de60-5b92-a9c2-029875af725c",
+      "name": "Bienvenue nécessaire ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1440,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "Bienvenue nécessaire ?",
+              "leftValue": "={{ !$json.sd_welcome_at && !$json.sd_opt_out }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "ee28af89-d0cc-5c0e-9a38-ece5a24d2aca",
+      "name": "Bienvenue personnalisée",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1680,
+        0
+      ],
+      "parameters": {
+        "fromEmail": "SmartDigital <contact@smartdigital.test>",
+        "toEmail": "={{ $json.email_from }}",
+        "subject": "Bienvenue chez SmartDigital !",
+        "emailFormat": "text",
+        "text": "={{ \"Bonjour \" + $json.contact_name + \",\\n\\nNous avons bien reçu votre demande concernant notre service \" + $json.sd_service + \". Notre équipe vous contactera prochainement pour discuter de votre projet.\\n\\nCordialement,\\nL’équipe SmartDigital\" }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "credentials": {
+        "smtp": {
+          "id": "smartdigital-smtp",
+          "name": "SmartDigital SMTP local"
+        }
+      },
+      "webhookId": "69197899-ecb3-443a-8649-a3190815cd56"
+    },
+    {
+      "id": "67a3b0af-0739-5d53-a7ed-1d62d2d71785",
+      "name": "Confirmer la bienvenue",
+      "type": "n8n-nodes-base.odoo",
+      "typeVersion": 1,
+      "position": [
+        1920,
+        0
+      ],
+      "parameters": {
+        "resource": "custom",
+        "customResource": "crm.lead",
+        "operation": "update",
+        "fieldsToCreateOrUpdate": {
+          "fields": [
+            {
+              "fieldName": "sd_welcome_at",
+              "fieldValue": "={{ $now.toUTC().toFormat('yyyy-MM-dd HH:mm:ss') }}"
+            }
+          ]
+        },
+        "customResourceId": "={{ $('Créer ou retrouver le lead').first().json.id }}"
+      },
+      "credentials": {
+        "odooApi": {
+          "id": "smartdigital-odoo",
+          "name": "SmartDigital Odoo"
+        }
+      }
+    },
+    {
+      "id": "f0eac776-5b81-5b37-8b0c-3729b836b224",
+      "name": "Attendre avant relance",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2160,
+        0
+      ],
+      "parameters": {
+        "amount": 1,
+        "unit": "minutes"
+      },
+      "webhookId": "smartdigital-wait-demo"
+    },
+    {
+      "id": "f1c7c5b9-93c0-5726-af4a-04a6946a330f",
+      "name": "Relire le statut à échéance",
+      "type": "n8n-nodes-base.odoo",
+      "typeVersion": 1,
+      "position": [
+        2400,
+        0
+      ],
+      "parameters": {
+        "resource": "custom",
+        "customResource": "crm.lead",
+        "operation": "get",
+        "customResourceId": "={{ $('Créer ou retrouver le lead').first().json.id }}",
+        "options": {
+          "fieldsList": [
+            "name",
+            "contact_name",
+            "email_from",
+            "active",
+            "probability",
+            "stage_id",
+            "sd_handled",
+            "sd_opt_out",
+            "sd_welcome_at",
+            "sd_notification_at",
+            "sd_followup_at",
+            "sd_service",
+            "sd_score",
+            "sd_category",
+            "sd_budget",
+            "sd_urgent",
+            "partner_name",
+            "sd_breakdown"
+          ]
+        }
+      },
+      "credentials": {
+        "odooApi": {
+          "id": "smartdigital-odoo",
+          "name": "SmartDigital Odoo"
+        }
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "id": "3675bcc8-8b95-5407-ab66-45e9949c676e",
+      "name": "Relancer ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2640,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "Relancer ?",
+              "leftValue": "={{ !!$json.id && $json.active && !$json.sd_handled && !$json.sd_opt_out && $json.probability < 100 && !$json.sd_followup_at && !!$json.sd_welcome_at }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "26d3e21d-4372-5571-8493-d97f7e9d088b",
+      "name": "Relance personnalisée",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        2880,
+        0
+      ],
+      "parameters": {
+        "fromEmail": "SmartDigital <contact@smartdigital.test>",
+        "toEmail": "={{ $json.email_from }}",
+        "subject": "Votre projet avec SmartDigital : faisons le point",
+        "emailFormat": "text",
+        "text": "={{ \"Bonjour \" + $json.contact_name + \",\\n\\nNous revenons vers vous concernant votre demande : \" + $json.sd_service + \". Souhaitez-vous échanger avec notre équipe pour préciser votre projet ?\\n\\nCordialement,\\nL’équipe SmartDigital\" }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "credentials": {
+        "smtp": {
+          "id": "smartdigital-smtp",
+          "name": "SmartDigital SMTP local"
+        }
+      },
+      "webhookId": "bf23256f-125b-4608-ab1a-bd47711a4001"
+    },
+    {
+      "id": "4a1df6b8-bd0e-5d31-8ad4-4923aa010825",
+      "name": "Confirmer la relance",
+      "type": "n8n-nodes-base.odoo",
+      "typeVersion": 1,
+      "position": [
+        3120,
+        0
+      ],
+      "parameters": {
+        "resource": "custom",
+        "customResource": "crm.lead",
+        "operation": "update",
+        "fieldsToCreateOrUpdate": {
+          "fields": [
+            {
+              "fieldName": "sd_followup_at",
+              "fieldValue": "={{ $now.toUTC().toFormat('yyyy-MM-dd HH:mm:ss') }}"
+            },
+            {
+              "fieldName": "sd_stop_reason",
+              "fieldValue": "Relance envoyée"
+            }
+          ]
+        },
+        "customResourceId": "={{ $('Créer ou retrouver le lead').first().json.id }}"
+      },
+      "credentials": {
+        "odooApi": {
+          "id": "smartdigital-odoo",
+          "name": "SmartDigital Odoo"
+        }
+      }
+    },
+    {
+      "id": "b98fadde-9cb2-5553-a84a-6c52913003cc",
+      "name": "Fin sans relance",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2880,
+        240
+      ],
+      "parameters": {
+        "jsCode": "const l=$input.first().json; return [{json:{lead_id:l.id??null,reason:!l.id?'Fiche absente':l.sd_handled?'Pris en charge':l.sd_opt_out?'Opposition':!l.active?'Archivé':l.sd_followup_at?'Déjà relancé':'Fermé ou bienvenue absente'}}];"
+      }
+    },
+    {
+      "id": "69ac52fa-f37d-56aa-9f4e-6b39b7807ec7",
+      "name": "Notification nécessaire ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1440,
+        -320
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "Notification nécessaire ?",
+              "leftValue": "={{ !$json.sd_notification_at }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "aad4b328-d3de-5c16-990d-c2b29466c49f",
+      "name": "Notifier les commerciaux",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1680,
+        -320
+      ],
+      "parameters": {
+        "fromEmail": "SmartDigital <contact@smartdigital.test>",
+        "toEmail": "commercial@smartdigital.test",
+        "subject": "={{ \"[\"+$json.sd_category+\"] Nouveau lead SmartDigital — \"+$json.contact_name }}",
+        "emailFormat": "text",
+        "text": "={{ \"Nom : \"+$json.contact_name+\"\\nEntreprise : \"+($json.partner_name||\"Non renseignée\")+\"\\nE-mail : \"+$json.email_from+\"\\nService : \"+$json.sd_service+\"\\nBudget : \"+$json.sd_budget+\" DH\\nUrgent : \"+$json.sd_urgent+\"\\nScore : \"+$json.sd_score+\"/100\\nCatégorie : \"+$json.sd_category+\"\\nDétail : \"+$json.sd_breakdown+\"\\nFiche : http://localhost:8069/web#id=\"+$json.id+\"&model=crm.lead&view_type=form\" }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "credentials": {
+        "smtp": {
+          "id": "smartdigital-smtp",
+          "name": "SmartDigital SMTP local"
+        }
+      },
+      "onError": "continueErrorOutput",
+      "webhookId": "0ba792f3-c463-4fe2-9833-396f1773a220"
+    },
+    {
+      "id": "edf03e5b-54e7-5357-b5a1-ad8904ddcf1a",
+      "name": "Confirmer la notification",
+      "type": "n8n-nodes-base.odoo",
+      "typeVersion": 1,
+      "position": [
+        1920,
+        -320
+      ],
+      "parameters": {
+        "resource": "custom",
+        "customResource": "crm.lead",
+        "operation": "update",
+        "fieldsToCreateOrUpdate": {
+          "fields": [
+            {
+              "fieldName": "sd_notification_at",
+              "fieldValue": "={{ $now.toUTC().toFormat('yyyy-MM-dd HH:mm:ss') }}"
+            }
+          ]
+        },
+        "customResourceId": "={{ $('Créer ou retrouver le lead').first().json.id }}"
+      },
+      "credentials": {
+        "odooApi": {
+          "id": "smartdigital-odoo",
+          "name": "SmartDigital Odoo"
+        }
+      }
+    },
+    {
+      "id": "9d46e713-e5a2-54ca-b880-a01ae2201734",
+      "name": "Erreur notification à reprendre",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1920,
+        -520
+      ],
+      "parameters": {}
+    }
+  ],
+  "connections": {
+    "Demande de devis": {
+      "main": [
+        [
+          {
+            "node": "Valider et normaliser",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valider et normaliser": {
+      "main": [
+        [
+          {
+            "node": "Créer ou retrouver le lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Créer ou retrouver le lead": {
+      "main": [
+        [
+          {
+            "node": "Enrichir et scorer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enrichir et scorer": {
+      "main": [
+        [
+          {
+            "node": "Sauvegarder la qualification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sauvegarder la qualification": {
+      "main": [
+        [
+          {
+            "node": "Lire les envois existants",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lire les envois existants": {
+      "main": [
+        [
+          {
+            "node": "Bienvenue nécessaire ?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Notification nécessaire ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bienvenue nécessaire ?": {
+      "main": [
+        [
+          {
+            "node": "Bienvenue personnalisée",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Attendre avant relance",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bienvenue personnalisée": {
+      "main": [
+        [
+          {
+            "node": "Confirmer la bienvenue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Confirmer la bienvenue": {
+      "main": [
+        [
+          {
+            "node": "Attendre avant relance",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Attendre avant relance": {
+      "main": [
+        [
+          {
+            "node": "Relire le statut à échéance",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Relire le statut à échéance": {
+      "main": [
+        [
+          {
+            "node": "Relancer ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Relancer ?": {
+      "main": [
+        [
+          {
+            "node": "Relance personnalisée",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fin sans relance",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Relance personnalisée": {
+      "main": [
+        [
+          {
+            "node": "Confirmer la relance",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notification nécessaire ?": {
+      "main": [
+        [
+          {
+            "node": "Notifier les commerciaux",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notifier les commerciaux": {
+      "main": [
+        [
+          {
+            "node": "Confirmer la notification",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Erreur notification à reprendre",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Africa/Casablanca",
+    "saveDataSuccessExecution": "all",
+    "saveDataErrorExecution": "all"
+  },
+  "active": false,
+  "pinData": {}
+}

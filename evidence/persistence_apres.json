@@ -1,0 +1,51 @@
+{
+  "results": [
+    {
+      "id": "6",
+      "workflowId": "ErwjJrT5SZJvFm6S",
+      "workflowVersionId": "5a9d492f-af79-4c44-b1e5-0fcee692e7c8",
+      "jsonSizeBytes": 24845,
+      "binaryDataSizeBytes": 0,
+      "mode": "webhook",
+      "retryOf": null,
+      "status": "success",
+      "createdAt": "2026-11-27T19:04:34.388Z",
+      "startedAt": "2026-11-27T19:04:34.432Z",
+      "stoppedAt": "2026-11-27T19:06:43.973Z",
+      "usedPrivateCredentials": false,
+      "waitTill": null,
+      "retrySuccessId": null,
+      "workflowName": "Validation isol\u00e9e \u2014 persistance 2 minutes",
+      "annotation": {
+        "vote": null,
+        "tags": []
+      },
+      "scopes": [
+        "execution:delete",
+        "execution:list",
+        "execution:read",
+        "execution:reveal",
+        "workflow:create",
+        "workflow:delete",
+        "workflow:disableRedaction",
+        "workflow:enableRedaction",
+        "workflow:execute",
+        "workflow:execute-chat",
+        "workflow:export",
+        "workflow:import",
+        "workflow:list",
+        "workflow:move",
+        "workflow:publish",
+        "workflow:read",
+        "workflow:share",
+        "workflow:unpublish",
+        "workflow:unshare",
+        "workflow:update"
+      ]
+    }
+  ],
+  "nextCursor": null,
+  "count": 1,
+  "estimated": false,
+  "concurrentExecutionsCount": -1
+}

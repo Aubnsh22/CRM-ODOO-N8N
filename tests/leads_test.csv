@@ -1,0 +1,6 @@
+full_name,email,company,service,budget_mad,urgency,expected_score,expected_category
+Ahmed,ahmed@example.test,TechSolutions,IA,15000,Urgent,100,Chaud
+Sara,sara@example.test,WebPro,Développement web,12000,Normal,70,Chaud
+Youssef,youssef@example.test,,Application mobile,6000,Urgent,30,Froid
+Salma,salma@example.test,DataCorp,IA,8000,Normal,30,Froid
+Omar,omar@example.test,BusinessTech,Conseil,20000,Urgent,80,Chaud

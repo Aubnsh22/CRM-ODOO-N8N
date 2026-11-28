@@ -1,0 +1,17 @@
+flowchart TD
+  A[Formulaire SmartDigital] --> B[Valider et normaliser]
+  B --> C[Créer ou retrouver un lead Odoo]
+  B -->|Invalide| X[Erreur sans création]
+  C --> D[Enrichir et scorer]
+  D --> E[Sauvegarder et lire les envois]
+  E --> F{Bienvenue déjà confirmée ?}
+  E --> G{Notification déjà confirmée ?}
+  G -->|Non| H[Notification commerciale puis confirmation]
+  H -->|Erreur SMTP| Y[Erreur interne à reprendre]
+  F -->|Non, contact autorisé| I[Bienvenue puis confirmation]
+  F -->|Oui ou opposition| J[Attente J+3]
+  I --> J
+  J --> K[Relire Odoo à échéance]
+  K --> L{Active, non traitée, non gagnée, contact autorisé, bienvenue confirmée, non relancée ?}
+  L -->|Oui| M[Relance personnalisée puis confirmation]
+  L -->|Non ou absente| N[Fin avec raison, aucun envoi]

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1420" viewBox="0 0 1120 1420" font-family="Arial,sans-serif" font-size="16" fill="#172b49">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#66758b"/></marker></defs>
+<rect width="1120" height="1420" fill="#f5f7fb"/>
+<style>text{font-family:Arial,sans-serif;fill:#172b49}.title{font-size:30px;font-weight:700}.small{font-size:16px;fill:#53657d}.box{fill:white;stroke:#b6c5d9;stroke-width:1.5}.label{font-size:19px;font-weight:600}.line{fill:none;stroke:#66758b;stroke-width:2;marker-end:url(#arrow)}</style>
+<text x="560" y="55" text-anchor="middle" font-size="30" font-weight="700">SmartDigital · Parcours client automatisé</text>
+<text x="560" y="86" text-anchor="middle" class="small">n8n + Odoo CRM + SMTP de test</text>
+<rect x="280" y="125" width="560" height="76" rx="12" fill="white" stroke="#b6c5d9" stroke-width="1.5"/>
+<text x="560.0" y="156" text-anchor="middle" font-size="19" font-weight="600">1 · Formulaire web</text>
+<text x="560.0" y="181" text-anchor="middle" class="small">Nom, e-mail, entreprise, service, budget, urgence</text>
+<path d="M560 201 V233" fill="none" stroke="#66758b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="280" y="233" width="560" height="76" rx="12" fill="white" stroke="#b6c5d9" stroke-width="1.5"/>
+<text x="560.0" y="264" text-anchor="middle" font-size="19" font-weight="600">2 · Valider et normaliser</text>
+<text x="560.0" y="289" text-anchor="middle" class="small">Identifiant de soumission stable</text>
+<path d="M560 309 V341" fill="none" stroke="#66758b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="280" y="341" width="560" height="76" rx="12" fill="white" stroke="#b6c5d9" stroke-width="1.5"/>
+<text x="560.0" y="372" text-anchor="middle" font-size="19" font-weight="600">3 · Créer ou retrouver le lead</text>
+<text x="560.0" y="397" text-anchor="middle" class="small">crm.lead · type = lead · contrainte unique</text>
+<path d="M560 417 V449" fill="none" stroke="#66758b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="280" y="449" width="560" height="76" rx="12" fill="white" stroke="#b6c5d9" stroke-width="1.5"/>
+<text x="560.0" y="480" text-anchor="middle" font-size="19" font-weight="600">4 · Enrichir et scorer</text>
+<text x="560.0" y="505" text-anchor="middle" class="small">Budget + urgence + service + entreprise</text>
+<path d="M560 525 V557" fill="none" stroke="#66758b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="280" y="557" width="560" height="76" rx="12" fill="white" stroke="#b6c5d9" stroke-width="1.5"/>
+<text x="560.0" y="588" text-anchor="middle" font-size="19" font-weight="600">5 · Enregistrer dans Odoo</text>
+<text x="560.0" y="613" text-anchor="middle" class="small">Score, catégorie, priorité et suivi des envois</text>
+<path d="M280 271 H75 V347" fill="none" stroke="#66758b" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="83" y="290" class="small">Invalide</text>
+<rect x="20" y="348" width="230" height="76" rx="12" fill="#fff0ef" stroke="#b6c5d9" stroke-width="1.5"/>
+<text x="135.0" y="379" text-anchor="middle" font-size="19" font-weight="600">Erreur explicite</text>
+<text x="135.0" y="404" text-anchor="middle" class="small">Aucune fiche créée</text>
+<path d="M560 633 V663 H280 V693" fill="none" stroke="#66758b" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M560 663 H840 V693" fill="none" stroke="#66758b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="30" y="693" width="500" height="76" rx="12" fill="white" stroke="#b6c5d9" stroke-width="1.5"/>
+<text x="280.0" y="724" text-anchor="middle" font-size="19" font-weight="600">6A · Notification commerciale</text>
+<text x="280.0" y="749" text-anchor="middle" class="small">Si non confirmée ; échec isolé à reprendre</text>
+<rect x="590" y="693" width="500" height="76" rx="12" fill="white" stroke="#b6c5d9" stroke-width="1.5"/>
+<text x="840.0" y="724" text-anchor="middle" font-size="19" font-weight="600">6B · Bienvenue personnalisée</text>
+<text x="840.0" y="749" text-anchor="middle" class="small">Si non confirmée et contact autorisé</text>
+<path d="M840 769 V820" fill="none" stroke="#66758b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="590" y="820" width="500" height="76" rx="12" fill="#eaf1ff" stroke="#b6c5d9" stroke-width="1.5"/>
+<text x="840.0" y="851" text-anchor="middle" font-size="19" font-weight="600">7 · Attendre J+3</text>
+<text x="840.0" y="876" text-anchor="middle" class="small">Copie de démonstration : 1 minute</text>
+<path d="M840 896 V930" fill="none" stroke="#66758b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="590" y="930" width="500" height="76" rx="12" fill="white" stroke="#b6c5d9" stroke-width="1.5"/>
+<text x="840.0" y="961" text-anchor="middle" font-size="19" font-weight="600">8 · Relire le statut CRM</text>
+<text x="840.0" y="986" text-anchor="middle" class="small">Consulter les données actuelles dans Odoo</text>
+<path d="M840 1006 V1040" fill="none" stroke="#66758b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="590" y="1040" width="500" height="76" rx="12" fill="#fff5dd" stroke="#b6c5d9" stroke-width="1.5"/>
+<text x="840.0" y="1071" text-anchor="middle" font-size="19" font-weight="600">9 · Vérifier l’éligibilité</text>
+<text x="840.0" y="1096" text-anchor="middle" class="small">Ouvert, non traité, non relancé, contact autorisé</text>
+<path d="M590 1078 H280 V1180" fill="none" stroke="#66758b" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="315" y="1065" class="small">Non / absent</text>
+<path d="M840 1116 V1180" fill="none" stroke="#66758b" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="858" y="1150" class="small">Oui</text>
+<rect x="30" y="1180" width="500" height="76" rx="12" fill="#eef6ed" stroke="#b6c5d9" stroke-width="1.5"/>
+<text x="280.0" y="1211" text-anchor="middle" font-size="19" font-weight="600">Fin sans relance</text>
+<text x="280.0" y="1236" text-anchor="middle" class="small">Raison conservée dans l’exécution</text>
+<rect x="590" y="1180" width="500" height="76" rx="12" fill="#eef6ed" stroke="#b6c5d9" stroke-width="1.5"/>
+<text x="840.0" y="1211" text-anchor="middle" font-size="19" font-weight="600">Relance personnalisée</text>
+<text x="840.0" y="1236" text-anchor="middle" class="small">Enregistrer ensuite la date de succès</text>
+<text x="560" y="1320" text-anchor="middle" class="small">Scores : Chaud 70–100 · Tiède 40–69 · Froid 0–39</text>
+<text x="560" y="1350" text-anchor="middle" class="small">Une lecture CRM en échec bloque la relance. SMTP capturé localement, sans envoi externe.</text>
+</svg>

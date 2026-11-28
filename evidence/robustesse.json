@@ -1,0 +1,53 @@
+[
+  {
+    "test": "gagne",
+    "result": "OK",
+    "lead_id": 7,
+    "execution_id": "7"
+  },
+  {
+    "test": "perdu",
+    "result": "OK",
+    "lead_id": 8,
+    "execution_id": "8"
+  },
+  {
+    "test": "archive",
+    "result": "OK",
+    "lead_id": 9,
+    "execution_id": "9"
+  },
+  {
+    "test": "opposition",
+    "result": "OK",
+    "lead_id": 10,
+    "execution_id": "10"
+  },
+  {
+    "test": "fiche supprimée avant échéance",
+    "result": "OK",
+    "execution_id": "12"
+  },
+  {
+    "test": "budget négatif refusé sans création",
+    "result": "OK",
+    "execution_id": "13"
+  },
+  {
+    "test": "reprise identifiant stable sans nouvelle fiche",
+    "result": "OK",
+    "lead_id": 1
+  },
+  {
+    "test": "panne-smtp puis reprise ciblée",
+    "result": "OK",
+    "lead_id": 13,
+    "note": "Reprise n8n pour le client ; script local ciblé si la notification interne manque."
+  },
+  {
+    "test": "panne-odoo puis reprise ciblée",
+    "result": "OK",
+    "lead_id": 14,
+    "note": "Reprise n8n pour le client ; script local ciblé si la notification interne manque."
+  }
+]

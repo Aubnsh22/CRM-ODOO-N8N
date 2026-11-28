@@ -1,0 +1,760 @@
+{
+  "leads": [
+    {
+      "id": 5,
+      "contact_name": "Omar",
+      "email_from": "omar@example.test",
+      "type": "lead",
+      "sd_score": 80,
+      "sd_category": "Chaud",
+      "sd_welcome_at": "2026-11-27 18:59:56",
+      "sd_notification_at": "2026-11-27 18:59:55",
+      "sd_followup_at": "2026-11-27 19:00:58",
+      "sd_handled": false,
+      "sd_service": "Conseil",
+      "sd_budget": 20000.0,
+      "partner_name": "BusinessTech"
+    },
+    {
+      "id": 2,
+      "contact_name": "Sara",
+      "email_from": "sara@example.test",
+      "type": "lead",
+      "sd_score": 70,
+      "sd_category": "Chaud",
+      "sd_welcome_at": "2026-11-27 18:59:53",
+      "sd_notification_at": "2026-11-27 18:59:52",
+      "sd_followup_at": false,
+      "sd_handled": true,
+      "sd_service": "Développement web",
+      "sd_budget": 12000.0,
+      "partner_name": "WebPro"
+    },
+    {
+      "id": 1,
+      "contact_name": "Ahmed",
+      "email_from": "ahmed@example.test",
+      "type": "lead",
+      "sd_score": 100,
+      "sd_category": "Chaud",
+      "sd_welcome_at": "2026-11-27 18:57:16",
+      "sd_notification_at": "2026-11-27 18:57:15",
+      "sd_followup_at": "2026-11-27 18:58:18",
+      "sd_handled": false,
+      "sd_service": "IA",
+      "sd_budget": 15000.0,
+      "partner_name": "TechSolutions"
+    },
+    {
+      "id": 4,
+      "contact_name": "Salma",
+      "email_from": "salma@example.test",
+      "type": "lead",
+      "sd_score": 30,
+      "sd_category": "Froid",
+      "sd_welcome_at": "2026-11-27 18:59:56",
+      "sd_notification_at": "2026-11-27 18:59:55",
+      "sd_followup_at": "2026-11-27 19:00:58",
+      "sd_handled": false,
+      "sd_service": "IA",
+      "sd_budget": 8000.0,
+      "partner_name": "DataCorp"
+    },
+    {
+      "id": 3,
+      "contact_name": "Youssef",
+      "email_from": "youssef@example.test",
+      "type": "lead",
+      "sd_score": 30,
+      "sd_category": "Froid",
+      "sd_welcome_at": "2026-11-27 18:59:54",
+      "sd_notification_at": "2026-11-27 18:59:53",
+      "sd_followup_at": "2026-11-27 19:00:56",
+      "sd_handled": false,
+      "sd_service": "Application mobile",
+      "sd_budget": 6000.0,
+      "partner_name": ""
+    }
+  ],
+  "messages": [
+    {
+      "ID": "9JuXtvEo3kLPcTgK4KpqGF",
+      "MessageID": "94153553-5c30-44d4-1774-7a002ee1e3f5@smartdigital.test",
+      "From": {
+        "Name": "SmartDigital",
+        "Address": "contact@smartdigital.test"
+      },
+      "To": [
+        {
+          "Name": "",
+          "Address": "salma@example.test"
+        }
+      ],
+      "Cc": [],
+      "Bcc": [],
+      "ReplyTo": [],
+      "ReturnPath": "contact@smartdigital.test",
+      "Subject": "Votre projet avec SmartDigital : faisons le point",
+      "ListUnsubscribe": {
+        "Header": "",
+        "Links": [],
+        "Errors": "",
+        "HeaderPost": ""
+      },
+      "Date": "2026-11-27T19:00:57Z",
+      "Tags": [],
+      "Username": "",
+      "Text": "Bonjour Salma,\r\n\r\nNous revenons vers vous concernant votre demande : IA. Souhaitez-vous échanger avec notre équipe pour préciser votre projet ?\r\n\r\nCordialement,\r\nL’équipe SmartDigital\r\n",
+      "HTML": "",
+      "Size": 814,
+      "Inline": [],
+      "Attachments": []
+    },
+    {
+      "ID": "ZiH7HoBDY9g97vGXbzsEGW",
+      "MessageID": "14abc30e-b320-a9e8-1137-14c36e0a53b5@smartdigital.test",
+      "From": {
+        "Name": "SmartDigital",
+        "Address": "contact@smartdigital.test"
+      },
+      "To": [
+        {
+          "Name": "",
+          "Address": "omar@example.test"
+        }
+      ],
+      "Cc": [],
+      "Bcc": [],
+      "ReplyTo": [],
+      "ReturnPath": "contact@smartdigital.test",
+      "Subject": "Votre projet avec SmartDigital : faisons le point",
+      "ListUnsubscribe": {
+        "Header": "",
+        "Links": [],
+        "Errors": "",
+        "HeaderPost": ""
+      },
+      "Date": "2026-11-27T19:00:57Z",
+      "Tags": [],
+      "Username": "",
+      "Text": "Bonjour Omar,\r\n\r\nNous revenons vers vous concernant votre demande : Conseil. Souhaitez-vous échanger avec notre équipe pour préciser votre projet ?\r\n\r\nCordialement,\r\nL’équipe SmartDigital\r\n",
+      "HTML": "",
+      "Size": 816,
+      "Inline": [],
+      "Attachments": []
+    },
+    {
+      "ID": "hU48CSTgbRh594Ptm86o9L",
+      "MessageID": "e53bc658-3951-4e7b-a996-39dbb50ed695@smartdigital.test",
+      "From": {
+        "Name": "SmartDigital",
+        "Address": "contact@smartdigital.test"
+      },
+      "To": [
+        {
+          "Name": "",
+          "Address": "youssef@example.test"
+        }
+      ],
+      "Cc": [],
+      "Bcc": [],
+      "ReplyTo": [],
+      "ReturnPath": "contact@smartdigital.test",
+      "Subject": "Votre projet avec SmartDigital : faisons le point",
+      "ListUnsubscribe": {
+        "Header": "",
+        "Links": [],
+        "Errors": "",
+        "HeaderPost": ""
+      },
+      "Date": "2026-11-27T19:00:55Z",
+      "Tags": [],
+      "Username": "",
+      "Text": "Bonjour Youssef,\r\n\r\nNous revenons vers vous concernant votre demande : Application mobile. Souhaitez-vous échanger avec notre équipe pour préciser votre projet ?\r\n\r\nCordialement,\r\nL’équipe SmartDigital\r\n",
+      "HTML": "",
+      "Size": 836,
+      "Inline": [],
+      "Attachments": []
+    },
+    {
+      "ID": "3oD86aUafnHY4ychQJo6S8",
+      "MessageID": "132ba5fc-b3ec-523f-352f-507899b95f84@smartdigital.test",
+      "From": {
+        "Name": "SmartDigital",
+        "Address": "contact@smartdigital.test"
+      },
+      "To": [
+        {
+          "Name": "",
+          "Address": "salma@example.test"
+        }
+      ],
+      "Cc": [],
+      "Bcc": [],
+      "ReplyTo": [],
+      "ReturnPath": "contact@smartdigital.test",
+      "Subject": "Bienvenue chez SmartDigital !",
+      "ListUnsubscribe": {
+        "Header": "",
+        "Links": [],
+        "Errors": "",
+        "HeaderPost": ""
+      },
+      "Date": "2026-11-27T18:59:55Z",
+      "Tags": [],
+      "Username": "",
+      "Text": "Bonjour Salma,\r\n\r\nNous avons bien reçu votre demande concernant notre service IA. Notre équipe vous contactera prochainement pour discuter de votre projet.\r\n\r\nCordialement,\r\nL’équipe SmartDigital\r\n",
+      "HTML": "",
+      "Size": 801,
+      "Inline": [],
+      "Attachments": []
+    },
+    {
+      "ID": "n5YaFWWcGfVeevXL69GUCD",
+      "MessageID": "a75394e0-0dff-3d24-fda5-8adf45c259f0@smartdigital.test",
+      "From": {
+        "Name": "SmartDigital",
+        "Address": "contact@smartdigital.test"
+      },
+      "To": [
+        {
+          "Name": "",
+          "Address": "omar@example.test"
+        }
+      ],
+      "Cc": [],
+      "Bcc": [],
+      "ReplyTo": [],
+      "ReturnPath": "contact@smartdigital.test",
+      "Subject": "Bienvenue chez SmartDigital !",
+      "ListUnsubscribe": {
+        "Header": "",
+        "Links": [],
+        "Errors": "",
+        "HeaderPost": ""
+      },
+      "Date": "2026-11-27T18:59:55Z",
+      "Tags": [],
+      "Username": "",
+      "Text": "Bonjour Omar,\r\n\r\nNous avons bien reçu votre demande concernant notre service Conseil. Notre équipe vous contactera prochainement pour discuter de votre projet.\r\n\r\nCordialement,\r\nL’équipe SmartDigital\r\n",
+      "HTML": "",
+      "Size": 803,
+      "Inline": [],
+      "Attachments": []
+    },
+    {
+      "ID": "EdNjQMPDzvsvgAXvh4fDbY",
+      "MessageID": "59538b32-bbb3-2d82-2489-f7de4e26a38c@smartdigital.test",
+      "From": {
+        "Name": "SmartDigital",
+        "Address": "contact@smartdigital.test"
+      },
+      "To": [
+        {
+          "Name": "",
+          "Address": "commercial@smartdigital.test"
+        }
+      ],
+      "Cc": [],
+      "Bcc": [],
+      "ReplyTo": [],
+      "ReturnPath": "contact@smartdigital.test",
+      "Subject": "[Chaud] Nouveau lead SmartDigital — Omar",
+      "ListUnsubscribe": {
+        "Header": "",
+        "Links": [],
+        "Errors": "",
+        "HeaderPost": ""
+      },
+      "Date": "2026-11-27T18:59:54Z",
+      "Tags": [],
+      "Username": "",
+      "Text": "Nom : Omar\r\nEntreprise : BusinessTech\r\nE-mail : omar@example.test\r\nService : Conseil\r\nBudget : 20000 DH\r\nUrgent : true\r\nScore : 80/100\r\nCatégorie : Chaud\r\nDétail : {\"points\":{\"budget\":40,\"urgency\":30,\"service\":0,\"company\":10},\"budget_category\":\"≥ 10 000 DH\",\"family\":\"Autres services\"}\r\nFiche : http://localhost:8069/web#id=5&model=crm.lead&view_type=form\r\n",
+      "HTML": "",
+      "Size": 1032,
+      "Inline": [],
+      "Attachments": []
+    },
+    {
+      "ID": "B2evBPm5mrVebXc4UEEZ7a",
+      "MessageID": "bd9d60b8-6f52-1dc1-1dd0-e751c82e20d8@smartdigital.test",
+      "From": {
+        "Name": "SmartDigital",
+        "Address": "contact@smartdigital.test"
+      },
+      "To": [
+        {
+          "Name": "",
+          "Address": "commercial@smartdigital.test"
+        }
+      ],
+      "Cc": [],
+      "Bcc": [],
+      "ReplyTo": [],
+      "ReturnPath": "contact@smartdigital.test",
+      "Subject": "[Froid] Nouveau lead SmartDigital — Salma",
+      "ListUnsubscribe": {
+        "Header": "",
+        "Links": [],
+        "Errors": "",
+        "HeaderPost": ""
+      },
+      "Date": "2026-11-27T18:59:54Z",
+      "Tags": [],
+      "Username": "",
+      "Text": "Nom : Salma\r\nEntreprise : DataCorp\r\nE-mail : salma@example.test\r\nService : IA\r\nBudget : 8000 DH\r\nUrgent : false\r\nScore : 30/100\r\nCatégorie : Froid\r\nDétail : {\"points\":{\"budget\":0,\"urgency\":0,\"service\":20,\"company\":10},\"budget_category\":\"< 10 000 DH\",\"family\":\"IA / Développement\"}\r\nFiche : http://localhost:8069/web#id=4&model=crm.lead&view_type=form\r\n",
+      "HTML": "",
+      "Size": 1022,
+      "Inline": [],
+      "Attachments": []
+    },
+    {
+      "ID": "hrCdj3q3M9XQk7PhJXLk5o",
+      "MessageID": "54edbc60-16af-3312-c2b4-5612dfee3ca2@smartdigital.test",
+      "From": {
+        "Name": "SmartDigital",
+        "Address": "contact@smartdigital.test"
+      },
+      "To": [
+        {
+          "Name": "",
+          "Address": "youssef@example.test"
+        }
+      ],
+      "Cc": [],
+      "Bcc": [],
+      "ReplyTo": [],
+      "ReturnPath": "contact@smartdigital.test",
+      "Subject": "Bienvenue chez SmartDigital !",
+      "ListUnsubscribe": {
+        "Header": "",
+        "Links": [],
+        "Errors": "",
+        "HeaderPost": ""
+      },
+      "Date": "2026-11-27T18:59:53Z",
+      "Tags": [],
+      "Username": "",
+      "Text": "Bonjour Youssef,\r\n\r\nNous avons bien reçu votre demande concernant notre service Application mobile. Notre équipe vous contactera prochainement pour discuter de votre projet.\r\n\r\nCordialement,\r\nL’équipe SmartDigital\r\n",
+      "HTML": "",
+      "Size": 823,
+      "Inline": [],
+      "Attachments": []
+    },
+    {
+      "ID": "4wtNgm25JDCpouZH6UNwaU",
+      "MessageID": "cf49cf88-97c6-d2ca-15d4-9b030530373b@smartdigital.test",
+      "From": {
+        "Name": "SmartDigital",
+        "Address": "contact@smartdigital.test"
+      },
+      "To": [
+        {
+          "Name": "",
+          "Address": "commercial@smartdigital.test"
+        }
+      ],
+      "Cc": [],
+      "Bcc": [],
+      "ReplyTo": [],
+      "ReturnPath": "contact@smartdigital.test",
+      "Subject": "[Froid] Nouveau lead SmartDigital — Youssef",
+      "ListUnsubscribe": {
+        "Header": "",
+        "Links": [],
+        "Errors": "",
+        "HeaderPost": ""
+      },
+      "Date": "2026-11-27T18:59:52Z",
+      "Tags": [],
+      "Username": "",
+      "Text": "Nom : Youssef\r\nEntreprise : Non renseignée\r\nE-mail : youssef@example.test\r\nService : Application mobile\r\nBudget : 6000 DH\r\nUrgent : true\r\nScore : 30/100\r\nCatégorie : Froid\r\nDétail : {\"points\":{\"budget\":0,\"urgency\":30,\"service\":0,\"company\":0},\"budget_category\":\"< 10 000 DH\",\"family\":\"Autres services\"}\r\nFiche : http://localhost:8069/web#id=3&model=crm.lead&view_type=form\r\n",
+      "HTML": "",
+      "Size": 1051,
+      "Inline": [],
+      "Attachments": []
+    },
+    {
+      "ID": "CkGJDmycqRXy8RF53AjUGL",
+      "MessageID": "6221ca87-5f03-adfe-d019-84e2ba7195af@smartdigital.test",
+      "From": {
+        "Name": "SmartDigital",
+        "Address": "contact@smartdigital.test"
+      },
+      "To": [
+        {
+          "Name": "",
+          "Address": "sara@example.test"
+        }
+      ],
+      "Cc": [],
+      "Bcc": [],
+      "ReplyTo": [],
+      "ReturnPath": "contact@smartdigital.test",
+      "Subject": "Bienvenue chez SmartDigital !",
+      "ListUnsubscribe": {
+        "Header": "",
+        "Links": [],
+        "Errors": "",
+        "HeaderPost": ""
+      },
+      "Date": "2026-11-27T18:59:52Z",
+      "Tags": [],
+      "Username": "",
+      "Text": "Bonjour Sara,\r\n\r\nNous avons bien reçu votre demande concernant notre service Développement web. Notre équipe vous contactera prochainement pour discuter de votre projet.\r\n\r\nCordialement,\r\nL’équipe SmartDigital\r\n",
+      "HTML": "",
+      "Size": 815,
+      "Inline": [],
+      "Attachments": []
+    },
+    {
+      "ID": "PoBSVCnWQZRd72y23x6Lxg",
+      "MessageID": "6c11accb-a239-30c2-d8f4-b2690bd32403@smartdigital.test",
+      "From": {
+        "Name": "SmartDigital",
+        "Address": "contact@smartdigital.test"
+      },
+      "To": [
+        {
+          "Name": "",
+          "Address": "commercial@smartdigital.test"
+        }
+      ],
+      "Cc": [],
+      "Bcc": [],
+      "ReplyTo": [],
+      "ReturnPath": "contact@smartdigital.test",
+      "Subject": "[Chaud] Nouveau lead SmartDigital — Sara",
+      "ListUnsubscribe": {
+        "Header": "",
+        "Links": [],
+        "Errors": "",
+        "HeaderPost": ""
+      },
+      "Date": "2026-11-27T18:59:51Z",
+      "Tags": [],
+      "Username": "",
+      "Text": "Nom : Sara\r\nEntreprise : WebPro\r\nE-mail : sara@example.test\r\nService : Développement web\r\nBudget : 12000 DH\r\nUrgent : false\r\nScore : 70/100\r\nCatégorie : Chaud\r\nDétail : {\"points\":{\"budget\":40,\"urgency\":0,\"service\":20,\"company\":10},\"budget_category\":\"≥ 10 000 DH\",\"family\":\"IA / Développement\"}\r\nFiche : http://localhost:8069/web#id=2&model=crm.lead&view_type=form\r\n",
+      "HTML": "",
+      "Size": 1050,
+      "Inline": [],
+      "Attachments": []
+    },
+    {
+      "ID": "kHcksCsv8BKxmbJmdB5dWa",
+      "MessageID": "3bf63e0f-1587-8490-5d60-51bce58b7e25@smartdigital.test",
+      "From": {
+        "Name": "SmartDigital",
+        "Address": "contact@smartdigital.test"
+      },
+      "To": [
+        {
+          "Name": "",
+          "Address": "ahmed@example.test"
+        }
+      ],
+      "Cc": [],
+      "Bcc": [],
+      "ReplyTo": [],
+      "ReturnPath": "contact@smartdigital.test",
+      "Subject": "Votre projet avec SmartDigital : faisons le point",
+      "ListUnsubscribe": {
+        "Header": "",
+        "Links": [],
+        "Errors": "",
+        "HeaderPost": ""
+      },
+      "Date": "2026-11-27T18:58:17Z",
+      "Tags": [],
+      "Username": "",
+      "Text": "Bonjour Ahmed,\r\n\r\nNous revenons vers vous concernant votre demande : IA. Souhaitez-vous échanger avec notre équipe pour préciser votre projet ?\r\n\r\nCordialement,\r\nL’équipe SmartDigital\r\n",
+      "HTML": "",
+      "Size": 814,
+      "Inline": [],
+      "Attachments": []
+    },
+    {
+      "ID": "3pq6xUKquzPBFjgzPrd9bz",
+      "MessageID": "8a8bf874-4d82-e209-ff7f-0493adb1c01a@smartdigital.test",
+      "From": {
+        "Name": "SmartDigital",
+        "Address": "contact@smartdigital.test"
+      },
+      "To": [
+        {
+          "Name": "",
+          "Address": "ahmed@example.test"
+        }
+      ],
+      "Cc": [],
+      "Bcc": [],
+      "ReplyTo": [],
+      "ReturnPath": "contact@smartdigital.test",
+      "Subject": "Bienvenue chez SmartDigital !",
+      "ListUnsubscribe": {
+        "Header": "",
+        "Links": [],
+        "Errors": "",
+        "HeaderPost": ""
+      },
+      "Date": "2026-11-27T18:57:15Z",
+      "Tags": [],
+      "Username": "",
+      "Text": "Bonjour Ahmed,\r\n\r\nNous avons bien reçu votre demande concernant notre service IA. Notre équipe vous contactera prochainement pour discuter de votre projet.\r\n\r\nCordialement,\r\nL’équipe SmartDigital\r\n",
+      "HTML": "",
+      "Size": 801,
+      "Inline": [],
+      "Attachments": []
+    },
+    {
+      "ID": "JH7jmj8mF6xCBfVvjj3AZX",
+      "MessageID": "5338fad4-f02c-13e0-4f1b-4a6d512dd418@smartdigital.test",
+      "From": {
+        "Name": "SmartDigital",
+        "Address": "contact@smartdigital.test"
+      },
+      "To": [
+        {
+          "Name": "",
+          "Address": "commercial@smartdigital.test"
+        }
+      ],
+      "Cc": [],
+      "Bcc": [],
+      "ReplyTo": [],
+      "ReturnPath": "contact@smartdigital.test",
+      "Subject": "[Chaud] Nouveau lead SmartDigital — Ahmed",
+      "ListUnsubscribe": {
+        "Header": "",
+        "Links": [],
+        "Errors": "",
+        "HeaderPost": ""
+      },
+      "Date": "2026-11-27T18:57:14Z",
+      "Tags": [],
+      "Username": "",
+      "Text": "Nom : Ahmed\r\nEntreprise : TechSolutions\r\nE-mail : ahmed@example.test\r\nService : IA\r\nBudget : 15000 DH\r\nUrgent : true\r\nScore : 100/100\r\nCatégorie : Chaud\r\nDétail : {\"points\":{\"budget\":40,\"urgency\":30,\"service\":20,\"company\":10},\"budget_category\":\"≥ 10 000 DH\",\"family\":\"IA / Développement\"}\r\nFiche : http://localhost:8069/web#id=1&model=crm.lead&view_type=form\r\n",
+      "HTML": "",
+      "Size": 1041,
+      "Inline": [],
+      "Attachments": []
+    }
+  ],
+  "executions": [
+    {
+      "id": "5",
+      "workflowId": "smartdigital-demo",
+      "workflowVersionId": "e40bb662-fc37-4dce-8d99-4b6b67ce678e",
+      "jsonSizeBytes": 24841,
+      "binaryDataSizeBytes": 0,
+      "mode": "webhook",
+      "retryOf": null,
+      "status": "success",
+      "createdAt": "2026-11-27T18:59:51.198Z",
+      "startedAt": "2026-11-27T18:59:51.225Z",
+      "stoppedAt": "2026-11-27T19:00:58.619Z",
+      "usedPrivateCredentials": false,
+      "waitTill": null,
+      "retrySuccessId": null,
+      "workflowName": "SmartDigital — Démonstration 1 minute",
+      "annotation": {
+        "vote": null,
+        "tags": []
+      },
+      "scopes": [
+        "execution:delete",
+        "execution:list",
+        "execution:read",
+        "execution:reveal",
+        "workflow:create",
+        "workflow:delete",
+        "workflow:disableRedaction",
+        "workflow:enableRedaction",
+        "workflow:execute",
+        "workflow:execute-chat",
+        "workflow:export",
+        "workflow:import",
+        "workflow:list",
+        "workflow:move",
+        "workflow:publish",
+        "workflow:read",
+        "workflow:share",
+        "workflow:unpublish",
+        "workflow:unshare",
+        "workflow:update"
+      ]
+    },
+    {
+      "id": "4",
+      "workflowId": "smartdigital-demo",
+      "workflowVersionId": "e40bb662-fc37-4dce-8d99-4b6b67ce678e",
+      "jsonSizeBytes": 24835,
+      "binaryDataSizeBytes": 0,
+      "mode": "webhook",
+      "retryOf": null,
+      "status": "success",
+      "createdAt": "2026-11-27T18:59:50.132Z",
+      "startedAt": "2026-11-27T18:59:50.230Z",
+      "stoppedAt": "2026-11-27T19:00:58.667Z",
+      "usedPrivateCredentials": false,
+      "waitTill": null,
+      "retrySuccessId": null,
+      "workflowName": "SmartDigital — Démonstration 1 minute",
+      "annotation": {
+        "vote": null,
+        "tags": []
+      },
+      "scopes": [
+        "execution:delete",
+        "execution:list",
+        "execution:read",
+        "execution:reveal",
+        "workflow:create",
+        "workflow:delete",
+        "workflow:disableRedaction",
+        "workflow:enableRedaction",
+        "workflow:execute",
+        "workflow:execute-chat",
+        "workflow:export",
+        "workflow:import",
+        "workflow:list",
+        "workflow:move",
+        "workflow:publish",
+        "workflow:read",
+        "workflow:share",
+        "workflow:unpublish",
+        "workflow:unshare",
+        "workflow:update"
+      ]
+    },
+    {
+      "id": "3",
+      "workflowId": "smartdigital-demo",
+      "workflowVersionId": "e40bb662-fc37-4dce-8d99-4b6b67ce678e",
+      "jsonSizeBytes": 24856,
+      "binaryDataSizeBytes": 0,
+      "mode": "webhook",
+      "retryOf": null,
+      "status": "success",
+      "createdAt": "2026-11-27T18:59:48.294Z",
+      "startedAt": "2026-11-27T18:59:48.383Z",
+      "stoppedAt": "2026-11-27T19:00:57.117Z",
+      "usedPrivateCredentials": false,
+      "waitTill": null,
+      "retrySuccessId": null,
+      "workflowName": "SmartDigital — Démonstration 1 minute",
+      "annotation": {
+        "vote": null,
+        "tags": []
+      },
+      "scopes": [
+        "execution:delete",
+        "execution:list",
+        "execution:read",
+        "execution:reveal",
+        "workflow:create",
+        "workflow:delete",
+        "workflow:disableRedaction",
+        "workflow:enableRedaction",
+        "workflow:execute",
+        "workflow:execute-chat",
+        "workflow:export",
+        "workflow:import",
+        "workflow:list",
+        "workflow:move",
+        "workflow:publish",
+        "workflow:read",
+        "workflow:share",
+        "workflow:unpublish",
+        "workflow:unshare",
+        "workflow:update"
+      ]
+    },
+    {
+      "id": "2",
+      "workflowId": "smartdigital-demo",
+      "workflowVersionId": "e40bb662-fc37-4dce-8d99-4b6b67ce678e",
+      "jsonSizeBytes": 24221,
+      "binaryDataSizeBytes": 0,
+      "mode": "webhook",
+      "retryOf": null,
+      "status": "success",
+      "createdAt": "2026-11-27T18:59:46.812Z",
+      "startedAt": "2026-11-27T18:59:46.925Z",
+      "stoppedAt": "2026-11-27T19:00:54.374Z",
+      "usedPrivateCredentials": false,
+      "waitTill": null,
+      "retrySuccessId": null,
+      "workflowName": "SmartDigital — Démonstration 1 minute",
+      "annotation": {
+        "vote": null,
+        "tags": []
+      },
+      "scopes": [
+        "execution:delete",
+        "execution:list",
+        "execution:read",
+        "execution:reveal",
+        "workflow:create",
+        "workflow:delete",
+        "workflow:disableRedaction",
+        "workflow:enableRedaction",
+        "workflow:execute",
+        "workflow:execute-chat",
+        "workflow:export",
+        "workflow:import",
+        "workflow:list",
+        "workflow:move",
+        "workflow:publish",
+        "workflow:read",
+        "workflow:share",
+        "workflow:unpublish",
+        "workflow:unshare",
+        "workflow:update"
+      ]
+    },
+    {
+      "id": "1",
+      "workflowId": "smartdigital-demo",
+      "workflowVersionId": "e40bb662-fc37-4dce-8d99-4b6b67ce678e",
+      "jsonSizeBytes": 24852,
+      "binaryDataSizeBytes": 0,
+      "mode": "webhook",
+      "retryOf": null,
+      "status": "success",
+      "createdAt": "2026-11-27T18:57:10.302Z",
+      "startedAt": "2026-11-27T18:57:10.388Z",
+      "stoppedAt": "2026-11-27T18:58:19.235Z",
+      "usedPrivateCredentials": false,
+      "waitTill": null,
+      "retrySuccessId": null,
+      "workflowName": "SmartDigital — Démonstration 1 minute",
+      "annotation": {
+        "vote": null,
+        "tags": []
+      },
+      "scopes": [
+        "execution:delete",
+        "execution:list",
+        "execution:read",
+        "execution:reveal",
+        "workflow:create",
+        "workflow:delete",
+        "workflow:disableRedaction",
+        "workflow:enableRedaction",
+        "workflow:execute",
+        "workflow:execute-chat",
+        "workflow:export",
+        "workflow:import",
+        "workflow:list",
+        "workflow:move",
+        "workflow:publish",
+        "workflow:read",
+        "workflow:share",
+        "workflow:unpublish",
+        "workflow:unshare",
+        "workflow:update"
+      ]
+    }
+  ]
+}

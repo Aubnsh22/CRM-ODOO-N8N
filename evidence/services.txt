@@ -1,0 +1,5 @@
+NAME                     IMAGE                                                                                             COMMAND                  SERVICE   CREATED             STATUS                    PORTS
+smartdigital-db-1        postgres@sha256:78df81b1442dcc764c1104154da7162635e40cfffe67579c42a1c1b96dfc209c                  "docker-entrypoint.s…"   db        4 minutes ago       Up 4 minutes (healthy)    5432/tcp
+smartdigital-mailpit-1   axllent/mailpit:v1.27.4                                                                           "/mailpit"               mailpit   About an hour ago   Up 14 minutes (healthy)   127.0.0.1:8025->8025/tcp
+smartdigital-n8n-1       docker.n8n.io/n8nio/n8n@sha256:3db21366be1d3c77c1708963129c051948573019659e8873e0294be035ffc1b2   "tini -- /docker-ent…"   n8n       About an hour ago   Up 27 minutes (healthy)   127.0.0.1:5678->5678/tcp
+smartdigital-odoo-1      odoo:18.0                                                                                         "/entrypoint.sh odoo…"   odoo      45 minutes ago      Up 3 minutes (healthy)    127.0.0.1:8069->8069/tcp

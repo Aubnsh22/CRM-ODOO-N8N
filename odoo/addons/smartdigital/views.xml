@@ -1,0 +1,54 @@
+<odoo>
+  <record id="lead_form_smartdigital" model="ir.ui.view">
+    <field name="name">crm.lead.form.smartdigital</field>
+    <field name="model">crm.lead</field>
+    <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//notebook" position="inside">
+        <page string="Parcours SmartDigital">
+          <group>
+            <group string="Demande">
+              <field name="sd_submission_id" readonly="1"/>
+              <field name="sd_service"/><field name="sd_budget"/><field name="sd_urgent"/>
+              <field name="sd_received"/><field name="sd_source"/>
+            </group>
+            <group string="Qualification et suivi">
+              <field name="sd_score"/><field name="sd_category"/>
+              <field name="sd_handled"/><field name="sd_opt_out"/>
+              <field name="sd_welcome_at" readonly="1"/>
+              <field name="sd_notification_at" readonly="1"/>
+              <field name="sd_followup_at" readonly="1"/>
+              <field name="sd_stop_reason" readonly="1"/>
+            </group>
+          </group>
+          <field name="sd_breakdown" readonly="1"/>
+        </page>
+      </xpath>
+    </field>
+  </record>
+  <record id="lead_list_smartdigital_demo" model="ir.ui.view">
+    <field name="name">crm.lead.list.smartdigital.demo</field>
+    <field name="model">crm.lead</field>
+    <field name="arch" type="xml">
+      <list create="0" delete="0">
+        <field name="contact_name"/>
+        <field name="email_from"/>
+        <field name="partner_name"/>
+        <field name="sd_service"/>
+        <field name="sd_budget"/>
+        <field name="sd_score"/>
+        <field name="sd_category"/>
+        <field name="sd_handled"/>
+        <field name="sd_followup_at"/>
+      </list>
+    </field>
+  </record>
+  <record id="demo_leads_action" model="ir.actions.act_window">
+    <field name="name">Démonstration — 5 leads</field>
+    <field name="res_model">crm.lead</field>
+    <field name="view_mode">list,form</field>
+    <field name="view_id" ref="lead_list_smartdigital_demo"/>
+    <field name="domain">[('email_from', 'in', ['ahmed@example.test', 'sara@example.test', 'youssef@example.test', 'salma@example.test', 'omar@example.test'])]</field>
+  </record>
+  <menuitem id="demo_leads_menu" name="Démo - 5 leads" parent="crm.crm_menu_root" action="demo_leads_action" sequence="15"/>
+</odoo>
