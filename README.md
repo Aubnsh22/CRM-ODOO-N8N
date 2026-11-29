@@ -2,6 +2,12 @@
 
 Projet académique réalisé à partir du plan et du PDF fournis : formulaire web, lead CRM, enrichissement et score, bienvenue, notification commerciale, puis relance conditionnelle à J+3.
 
+## Aperçu du workflow
+
+![Workflow de démonstration dans n8n](evidence/captures/workflow_n8n.png)
+
+Capture issue du scénario de démonstration du projet : qualification du lead, notification commerciale et relance conditionnelle.
+
 ## Accès locaux
 
 | Service | Adresse |
