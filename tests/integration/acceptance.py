@@ -33,12 +33,12 @@ def main():
             for r,email in zip(profiles,addresses):
                 path='smartdigital' if args.j3 else 'smartdigital-demo'
                 page.goto('http://127.0.0.1:'+config.get('N8N_PORT','5678')+'/form/'+path)
-                page.locator('input[name="field-0"]').fill(r['full_name'])
-                page.locator('input[name="field-1"]').fill(email)
-                page.locator('input[name="field-2"]').fill(r['company'])
-                page.locator('select[name="field-3"]').select_option(label=r['service'])
-                page.locator('input[name="field-4"]').fill(r['budget_mad'])
-                page.locator('select[name="field-5"]').select_option(label=r['urgency'])
+                page.get_by_role('textbox',name='Nom complet *',exact=True).fill(r['full_name'])
+                page.get_by_role('textbox',name='E-mail *',exact=True).fill(email)
+                page.get_by_role('textbox',name='Entreprise',exact=True).fill(r['company'])
+                page.get_by_role('combobox',name='Service demandé *',exact=True).select_option(label=r['service'])
+                page.get_by_role('spinbutton').fill(r['budget_mad'])
+                page.get_by_role('combobox',name='Urgence *',exact=True).select_option(label=r['urgency'])
                 page.get_by_role('button',name='Envoyer ma demande').click()
                 row=wait(lambda: next((x for x in records() if x['email_from']==email),None),45)
                 if r['full_name']=='Sara':crm('write',[[row['id']],{'sd_handled':True}])
