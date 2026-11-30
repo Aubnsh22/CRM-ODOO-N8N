@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
-const {SmartDigitalRpc}=require('../../scripts/n8n_custom/SmartDigitalRpc.node.js');
+const {SmartDigitalRpc}=require('../../scripts/n8n_custom/n8n-nodes-smartdigital/dist/SmartDigitalRpc.node.js');
 (async()=>{
  for(const file of ['workflow_n8n_odoo.json','workflow_n8n_odoo_demo.json']){
   const w=JSON.parse(fs.readFileSync('workflows/'+file));
