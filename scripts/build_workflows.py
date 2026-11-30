@@ -113,7 +113,7 @@ def build(demo):
     def rpc(name, method, x, y, **params):
         result = node(name, 'smartDigitalRpc', dict(method=method, leadId=leadid, **params), x, y,
             credentials={'odooApi': {'id':'smartdigital-odoo','name':'SmartDigital Odoo'}})
-        nodes[-1]['type'] = 'n8n-nodes-smartdigital.smartDigitalRpc'
+        nodes[-1]['type'] = 'CUSTOM.smartDigitalRpc'
         return result
     for kind, sender, confirm, guard in [
         ('welcome', next(n['name'] for n in nodes if n['name'].startswith('Bienvenue personnalis')), 'Confirmer la bienvenue', next(n['name'] for n in nodes if n['name'].startswith('Bienvenue n'))),
@@ -133,7 +133,7 @@ def build(demo):
         connections[guard]['main'][0] = [dict(node=reserve,type='main',index=0)]
         link(reserve, allowed); link(allowed, reread); link(reread, eligible); link(eligible, sender)
         target = next(n for n in nodes if n['name'] == confirm)
-        target['type'] = 'n8n-nodes-smartdigital.smartDigitalRpc'
+        target['type'] = 'CUSTOM.smartDigitalRpc'
         target['parameters'] = dict(method='sd_finish_delivery',leadId=leadid,
             reservationId="={{ $('" + reserve + "').first().json.result }}",outcome='sent')
         next(n for n in nodes if n['name'] == sender)['onError'] = 'continueErrorOutput'

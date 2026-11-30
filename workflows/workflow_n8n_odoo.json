@@ -323,7 +323,7 @@
     {
       "id": "67a3b0af-0739-5d53-a7ed-1d62d2d71785",
       "name": "Confirmer la bienvenue",
-      "type": "n8n-nodes-smartdigital.smartDigitalRpc",
+      "type": "CUSTOM.smartDigitalRpc",
       "typeVersion": 1,
       "position": [
         1920,
@@ -465,7 +465,7 @@
     {
       "id": "4a1df6b8-bd0e-5d31-8ad4-4923aa010825",
       "name": "Confirmer la relance",
-      "type": "n8n-nodes-smartdigital.smartDigitalRpc",
+      "type": "CUSTOM.smartDigitalRpc",
       "typeVersion": 1,
       "position": [
         3120,
@@ -560,7 +560,7 @@
     {
       "id": "edf03e5b-54e7-5357-b5a1-ad8904ddcf1a",
       "name": "Confirmer la notification",
-      "type": "n8n-nodes-smartdigital.smartDigitalRpc",
+      "type": "CUSTOM.smartDigitalRpc",
       "typeVersion": 1,
       "position": [
         1920,
@@ -593,7 +593,7 @@
     {
       "id": "140bb3dd-b331-5e11-879c-a965037b337d",
       "name": "Reserver welcome",
-      "type": "n8n-nodes-smartdigital.smartDigitalRpc",
+      "type": "CUSTOM.smartDigitalRpc",
       "typeVersion": 1,
       "position": [
         1600,
@@ -724,7 +724,7 @@
     {
       "id": "8a056bf2-fa30-5781-b543-6f04254c4d5f",
       "name": "Resultat SMTP inconnu welcome",
-      "type": "n8n-nodes-smartdigital.smartDigitalRpc",
+      "type": "CUSTOM.smartDigitalRpc",
       "typeVersion": 1,
       "position": [
         2400,
@@ -746,7 +746,7 @@
     {
       "id": "1b6e9502-bdbd-5899-b5a3-69ac1134a0e9",
       "name": "Reserver notification",
-      "type": "n8n-nodes-smartdigital.smartDigitalRpc",
+      "type": "CUSTOM.smartDigitalRpc",
       "typeVersion": 1,
       "position": [
         1600,
@@ -877,7 +877,7 @@
     {
       "id": "f512feb6-cbcd-516a-81e0-6bf8929ee8c6",
       "name": "Resultat SMTP inconnu notification",
-      "type": "n8n-nodes-smartdigital.smartDigitalRpc",
+      "type": "CUSTOM.smartDigitalRpc",
       "typeVersion": 1,
       "position": [
         2400,
@@ -899,7 +899,7 @@
     {
       "id": "241e7cde-5810-53bd-b25f-6e5fd6a9e957",
       "name": "Reserver followup",
-      "type": "n8n-nodes-smartdigital.smartDigitalRpc",
+      "type": "CUSTOM.smartDigitalRpc",
       "typeVersion": 1,
       "position": [
         1600,
@@ -1030,7 +1030,7 @@
     {
       "id": "ae5dc557-979a-59a6-a0cf-d330d2b5e808",
       "name": "Resultat SMTP inconnu followup",
-      "type": "n8n-nodes-smartdigital.smartDigitalRpc",
+      "type": "CUSTOM.smartDigitalRpc",
       "typeVersion": 1,
       "position": [
         2400,

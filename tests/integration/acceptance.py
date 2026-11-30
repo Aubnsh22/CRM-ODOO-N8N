@@ -28,7 +28,7 @@ def main():
     if not args.collect:
         assert not records(),'Batch already exists; use --collect'
         with sync_playwright() as pw:
-            browser=pw.chromium.launch(headless=True)
+            browser=pw.chromium.launch(headless=True, executable_path=__import__('os').environ.get('SD_CHROMIUM') or None)
             page=browser.new_page()
             for r,email in zip(profiles,addresses):
                 path='smartdigital' if args.j3 else 'smartdigital-demo'
