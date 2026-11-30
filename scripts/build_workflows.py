@@ -109,6 +109,38 @@ def build(demo):
     link('Notifier les commerciaux', 'Erreur notification à reprendre', 1)
     link('Bienvenue nécessaire ?', 'Attendre avant relance', 1)
     link('Relancer ?', 'Fin sans relance', 1)
+    # Reserve in a committed Odoo RPC before any SMTP attempt.
+    def rpc(name, method, x, y, **params):
+        result = node(name, 'smartDigitalRpc', dict(method=method, leadId=leadid, **params), x, y,
+            credentials={'odooApi': {'id':'smartdigital-odoo','name':'SmartDigital Odoo'}})
+        nodes[-1]['type'] = 'CUSTOM.smartDigitalRpc'
+        return result
+    for kind, sender, confirm, guard in [
+        ('welcome', next(n['name'] for n in nodes if n['name'].startswith('Bienvenue personnalis')), 'Confirmer la bienvenue', next(n['name'] for n in nodes if n['name'].startswith('Bienvenue n'))),
+        ('notification', 'Notifier les commerciaux', 'Confirmer la notification', next(n['name'] for n in nodes if n['name'].startswith('Notification n'))),
+        ('followup', next(n['name'] for n in nodes if n['name'].startswith('Relance personnalis')), 'Confirmer la relance', 'Relancer ?')]:
+        reserve = 'Reserver ' + kind
+        allowed = 'Reservation obtenue ' + kind
+        reread = 'Relire avant SMTP ' + kind
+        eligible = 'Encore eligible ' + kind
+        unknown = 'Resultat SMTP inconnu ' + kind
+        rpc(reserve, 'sd_reserve_delivery', 1600, 600, kind=kind)
+        condition(allowed, 'Number.isInteger($json.result) && $json.result > 0', 1800, 600)
+        odoo(reread, 'get', ident=leadid, x=2000, y=600)
+        expression = '!!$json.id && $json.active && !$json.sd_opt_out'
+        if kind == 'followup': expression += ' && !$json.sd_handled && $json.probability < 100 && !!$json.sd_welcome_at'
+        condition(eligible, expression, 2200, 600)
+        connections[guard]['main'][0] = [dict(node=reserve,type='main',index=0)]
+        link(reserve, allowed); link(allowed, reread); link(reread, eligible); link(eligible, sender)
+        target = next(n for n in nodes if n['name'] == confirm)
+        target['type'] = 'CUSTOM.smartDigitalRpc'
+        target['parameters'] = dict(method='sd_finish_delivery',leadId=leadid,
+            reservationId="={{ $('" + reserve + "').first().json.result }}",outcome='sent')
+        next(n for n in nodes if n['name'] == sender)['onError'] = 'continueErrorOutput'
+        connections[sender]['main'] = [[dict(node=confirm,type='main',index=0)],[]]
+        rpc(unknown, 'sd_finish_delivery', 2400, 600,
+            reservationId="={{ $('" + reserve + "').first().json.result }}",outcome='unknown')
+        link(sender,unknown,1)
     return dict(id='smartdigital-demo' if demo else 'smartdigital-final', name='SmartDigital — Démonstration 1 minute' if demo else 'SmartDigital — Parcours client J+3',
         nodes=nodes, connections=connections, active=False, settings={'executionOrder': 'v1', 'timezone':'Africa/Casablanca', 'saveDataSuccessExecution':'none', 'saveDataErrorExecution':'none'}, pinData={})
 
