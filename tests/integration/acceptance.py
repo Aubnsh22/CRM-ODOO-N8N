@@ -64,6 +64,9 @@ def main():
     for row in rows:
         assert crm('create',[{'name':'Retry','type':'lead','sd_submission_id':row['sd_submission_id']}])==row['id']
     assert len(records())==5
+    for row in rows:
+        for kind in ('welcome','notification','followup'):
+            assert crm('sd_reserve_delivery',[[row['id']],kind]) is False
     summary={'batch':args.batch,'leads':5,'scores':[100,70,30,30,80],'welcome':5,'notification':5,'followup':4,'sara_followup':0,'mailpit_messages':14,'duplicate_retry':'passed','human_time':'non mesure','mode':'real J+3' if args.j3 else 'demo 1 minute'}
     (ROOT/'.local/acceptance-summary.json').write_text(json.dumps(summary,indent=2))
     print(json.dumps(summary))

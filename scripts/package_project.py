@@ -5,7 +5,7 @@ from setup import ROOT, env_values
 out=ROOT/'output/SmartDigital_n8n_Odoo.zip'
 out.parent.mkdir(exist_ok=True)
 tracked=subprocess.check_output(['git','ls-files','-z'],cwd=ROOT).decode().split('\0')
-files=[ROOT/n for n in tracked if n and not n.startswith(('evidence/','livrables/','.local/','.git/')) and n!='.env']
+files=[ROOT/n for n in tracked if n and not n.startswith(('evidence/','livrables/','.local/','.git/')) and n!='.env' and not n.endswith(('.pdf','.zip'))]
 secrets=[v.encode() for k,v in env_values().items() if ('PASSWORD' in k or 'KEY' in k) and len(v)>10]
 for p in files:
     if any(secret in p.read_bytes() for secret in secrets): raise RuntimeError('Secret detected; package refused')

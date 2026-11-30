@@ -13,7 +13,7 @@ def ready(url):
     raise RuntimeError('Service not ready: '+url)
 run(sys.executable,'scripts/setup.py')
 run('docker','compose','up','-d','db','mailpit','n8n')
-e=env_values();ready('http://127.0.0.1:'+e.get('N8N_PORT','5678')+'/healthz/readiness')
+e=env_values();ready('http://127.0.0.1:'+e.get('N8N_PORT','5678')+'/rest/settings')
 run(sys.executable,'scripts/n8n_local.py')
 run(sys.executable,'scripts/bootstrap.py')
 ready('http://127.0.0.1:'+e.get('ODOO_PORT','8069')+'/web/login')

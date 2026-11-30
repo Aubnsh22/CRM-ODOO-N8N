@@ -7,7 +7,13 @@ import urllib.parse
 from n8n_local import session
 from setup import ROOT, env_values
 
-api = session()
+for attempt in range(120):
+    try:
+        api = session();break
+    except OSError:
+        time.sleep(2)
+else:
+    raise RuntimeError('n8n not ready')
 local = ROOT / '.local/persistence.json'
 if len(sys.argv) == 1 or sys.argv[1] == 'prepare':
     workflow = json.loads((ROOT/'workflows/workflow_n8n_odoo_demo.json').read_text(encoding='utf-8'))
