@@ -50,14 +50,14 @@ def build(demo):
         {'fieldLabel': 'Nom complet', 'requiredField': True},
         {'fieldLabel': 'E-mail', 'fieldType': 'email', 'requiredField': True},
         {'fieldLabel': 'Entreprise'},
-        {'fieldLabel': 'Service demandé', 'fieldType': 'dropdown', 'fieldOptions': {'values': [
-            {'option': v} for v in ['IA', 'Développement web', 'Application mobile', 'Conseil']]}, 'requiredField': True},
-        {'fieldLabel': 'Budget estimé (DH)', 'fieldType': 'number', 'requiredField': True},
+        {'fieldLabel': 'Service demandÃ©', 'fieldType': 'dropdown', 'fieldOptions': {'values': [
+            {'option': v} for v in ['IA', 'DÃ©veloppement web', 'Application mobile', 'Conseil']]}, 'requiredField': True},
+        {'fieldLabel': 'Budget estimÃ© (DH)', 'fieldType': 'number', 'requiredField': True},
         {'fieldLabel': 'Urgence', 'fieldType': 'dropdown', 'fieldOptions': {'values': [
             {'option': v} for v in ['Urgent', 'Normal']]}, 'requiredField': True},
     ]
     node('Demande de devis', 'formTrigger', {'path': 'smartdigital-demo' if demo else 'smartdigital',
-        'formTitle': 'Votre projet avec SmartDigital', 'formDescription': 'Décrivez votre besoin pour recevoir un accompagnement personnalisé.',
+        'formTitle': 'Votre projet avec SmartDigital', 'formDescription': 'DÃ©crivez votre besoin pour recevoir un accompagnement personnalisÃ©.',
         'formFields': {'values': fields}, 'responseMode': 'onReceived',
         'options': {'buttonLabel': 'Envoyer ma demande'}}, 0, version=2.2,
         webhookId='smartdigital-demo' if demo else 'smartdigital')
@@ -69,47 +69,79 @@ def build(demo):
         email_from='={{ $json.email }}', partner_name='={{ $json.company }}', sd_submission_id='={{ $json.submission_id }}',
         sd_service='={{ $json.service }}', sd_budget='={{ $json.budget_mad }}', sd_urgent='={{ $json.urgent }}',
         sd_source='formulaire web', sd_received="={{ $json.received_at.replace('T',' ').slice(0,19) }}")
-    odoo('Créer ou retrouver le lead', 'create', create, x=480)
+    odoo('CrÃ©er ou retrouver le lead', 'create', create, x=480)
     scoring = shared
     scoring += "\nconst lead = $('Valider et normaliser').first().json; return [{json:{...lead, lead_id:$input.first().json.id, ...scoreLead(lead)}}];"
     node('Enrichir et scorer', 'code', {'jsCode': scoring}, 720, version=2)
     odoo('Sauvegarder la qualification', 'update', dict(sd_score='={{ $json.score }}', sd_category='={{ $json.category }}',
-        sd_breakdown="={{ JSON.stringify({points:$json.breakdown, budget_category:$json.budget_mad>=10000?'≥ 10 000 DH':'< 10 000 DH', family:['IA','Développement web'].includes($json.service)?'IA / Développement':'Autres services'}) }}",
+        sd_breakdown="={{ JSON.stringify({points:$json.breakdown, budget_category:$json.budget_mad>=10000?'â‰¥ 10 000 DH':'< 10 000 DH', family:['IA','DÃ©veloppement web'].includes($json.service)?'IA / DÃ©veloppement':'Autres services'}) }}",
         priority="={{ $json.score>=70?'3':$json.score>=40?'2':'1' }}"), '={{ $json.lead_id }}', x=960)
-    leadid = "={{ $('Créer ou retrouver le lead').first().json.id }}"
+    leadid = "={{ $('CrÃ©er ou retrouver le lead').first().json.id }}"
     odoo('Lire les envois existants', 'get', ident=leadid, x=1200)
-    condition('Bienvenue nécessaire ?', '!$json.sd_welcome_at && !$json.sd_opt_out', 1440)
-    send('Bienvenue personnalisée', '={{ $json.email_from }}', 'Bienvenue chez SmartDigital !',
-        '={{ "Bonjour " + $json.contact_name + ",\\n\\nNous avons bien reçu votre demande concernant notre service " + $json.sd_service + ". Notre équipe vous contactera prochainement pour discuter de votre projet.\\n\\nCordialement,\\nL’équipe SmartDigital" }}', 1680, 0)
+    condition('Bienvenue nÃ©cessaire ?', '!$json.sd_welcome_at && !$json.sd_opt_out', 1440)
+    send('Bienvenue personnalisÃ©e', '={{ $json.email_from }}', 'Bienvenue chez SmartDigital !',
+        '={{ "Bonjour " + $json.contact_name + ",\\n\\nNous avons bien reÃ§u votre demande concernant notre service " + $json.sd_service + ". Notre Ã©quipe vous contactera prochainement pour discuter de votre projet.\\n\\nCordialement,\\nLâ€™Ã©quipe SmartDigital" }}', 1680, 0)
     now = "={{ $now.toUTC().toFormat('yyyy-MM-dd HH:mm:ss') }}"
     odoo('Confirmer la bienvenue', 'update', {'sd_welcome_at': now}, leadid, 1920)
     node('Attendre avant relance', 'wait', {'amount': 1 if demo else 3, 'unit': 'minutes' if demo else 'days'}, 2160, version=1.1,
          webhookId='smartdigital-wait-demo' if demo else 'smartdigital-wait')
-    odoo('Relire le statut à échéance', 'get', ident=leadid, x=2400, alwaysOutputData=True)
+    odoo('Relire le statut Ã  Ã©chÃ©ance', 'get', ident=leadid, x=2400, alwaysOutputData=True)
     condition('Relancer ?', '!!$json.id && $json.active && !$json.sd_handled && !$json.sd_opt_out && $json.probability < 100 && !$json.sd_followup_at && !!$json.sd_welcome_at', 2640)
-    send('Relance personnalisée', '={{ $json.email_from }}', 'Votre projet avec SmartDigital : faisons le point',
-         '={{ "Bonjour " + $json.contact_name + ",\\n\\nNous revenons vers vous concernant votre demande : " + $json.sd_service + ". Souhaitez-vous échanger avec notre équipe pour préciser votre projet ?\\n\\nCordialement,\\nL’équipe SmartDigital" }}', 2880, 0)
-    odoo('Confirmer la relance', 'update', {'sd_followup_at': now, 'sd_stop_reason': 'Relance envoyée'}, leadid, 3120)
-    node('Fin sans relance', 'code', {'jsCode': "const l=$input.first().json; return [{json:{lead_id:l.id??null,reason:!l.id?'Fiche absente':l.sd_handled?'Pris en charge':l.sd_opt_out?'Opposition':!l.active?'Archivé':l.sd_followup_at?'Déjà relancé':'Fermé ou bienvenue absente'}}];"}, 2880, 240, version=2)
-    condition('Notification nécessaire ?', '!$json.sd_notification_at', 1440, -320)
-    send('Notifier les commerciaux', 'commercial@smartdigital.test', '={{ "["+$json.sd_category+"] Nouveau lead SmartDigital — "+$json.contact_name }}',
-         '={{ "Nom : "+$json.contact_name+"\\nEntreprise : "+($json.partner_name||"Non renseignée")+"\\nE-mail : "+$json.email_from+"\\nService : "+$json.sd_service+"\\nBudget : "+$json.sd_budget+" DH\\nUrgent : "+$json.sd_urgent+"\\nScore : "+$json.sd_score+"/100\\nCatégorie : "+$json.sd_category+"\\nDétail : "+$json.sd_breakdown+"\\nFiche : http://localhost:8069/web#id="+$json.id+"&model=crm.lead&view_type=form" }}', 1680, -320)
+    send('Relance personnalisÃ©e', '={{ $json.email_from }}', 'Votre projet avec SmartDigital : faisons le point',
+         '={{ "Bonjour " + $json.contact_name + ",\\n\\nNous revenons vers vous concernant votre demande : " + $json.sd_service + ". Souhaitez-vous Ã©changer avec notre Ã©quipe pour prÃ©ciser votre projet ?\\n\\nCordialement,\\nLâ€™Ã©quipe SmartDigital" }}', 2880, 0)
+    odoo('Confirmer la relance', 'update', {'sd_followup_at': now, 'sd_stop_reason': 'Relance envoyÃ©e'}, leadid, 3120)
+    node('Fin sans relance', 'code', {'jsCode': "const l=$input.first().json; return [{json:{lead_id:l.id??null,reason:!l.id?'Fiche absente':l.sd_handled?'Pris en charge':l.sd_opt_out?'Opposition':!l.active?'ArchivÃ©':l.sd_followup_at?'DÃ©jÃ  relancÃ©':'FermÃ© ou bienvenue absente'}}];"}, 2880, 240, version=2)
+    condition('Notification nÃ©cessaire ?', '!$json.sd_notification_at', 1440, -320)
+    send('Notifier les commerciaux', 'commercial@smartdigital.test', '={{ "["+$json.sd_category+"] Nouveau lead SmartDigital â€” "+$json.contact_name }}',
+         '={{ "Nom : "+$json.contact_name+"\\nEntreprise : "+($json.partner_name||"Non renseignÃ©e")+"\\nE-mail : "+$json.email_from+"\\nService : "+$json.sd_service+"\\nBudget : "+$json.sd_budget+" DH\\nUrgent : "+$json.sd_urgent+"\\nScore : "+$json.sd_score+"/100\\nCatÃ©gorie : "+$json.sd_category+"\\nDÃ©tail : "+$json.sd_breakdown+"\\nFiche : http://localhost:8069/web#id="+$json.id+"&model=crm.lead&view_type=form" }}', 1680, -320)
     odoo('Confirmer la notification', 'update', {'sd_notification_at': now}, leadid, 1920, -320)
     # Notification failures use a separate error output; client follow-up continues.
     next(n for n in nodes if n['name'] == 'Notifier les commerciaux')['onError'] = 'continueErrorOutput'
-    node('Erreur notification à reprendre', 'noOp', {}, 1920, -520)
-    chain = ['Demande de devis', 'Valider et normaliser', 'Créer ou retrouver le lead', 'Enrichir et scorer',
-             'Sauvegarder la qualification', 'Lire les envois existants', 'Bienvenue nécessaire ?',
-             'Bienvenue personnalisée', 'Confirmer la bienvenue', 'Attendre avant relance',
-             'Relire le statut à échéance', 'Relancer ?', 'Relance personnalisée', 'Confirmer la relance']
+    node('Erreur notification Ã  reprendre', 'noOp', {}, 1920, -520)
+    chain = ['Demande de devis', 'Valider et normaliser', 'CrÃ©er ou retrouver le lead', 'Enrichir et scorer',
+             'Sauvegarder la qualification', 'Lire les envois existants', 'Bienvenue nÃ©cessaire ?',
+             'Bienvenue personnalisÃ©e', 'Confirmer la bienvenue', 'Attendre avant relance',
+             'Relire le statut Ã  Ã©chÃ©ance', 'Relancer ?', 'Relance personnalisÃ©e', 'Confirmer la relance']
     for a,b in zip(chain, chain[1:]): link(a,b)
-    link('Lire les envois existants', 'Notification nécessaire ?')
-    link('Notification nécessaire ?', 'Notifier les commerciaux')
+    link('Lire les envois existants', 'Notification nÃ©cessaire ?')
+    link('Notification nÃ©cessaire ?', 'Notifier les commerciaux')
     link('Notifier les commerciaux', 'Confirmer la notification')
-    link('Notifier les commerciaux', 'Erreur notification à reprendre', 1)
-    link('Bienvenue nécessaire ?', 'Attendre avant relance', 1)
+    link('Notifier les commerciaux', 'Erreur notification Ã  reprendre', 1)
+    link('Bienvenue nÃ©cessaire ?', 'Attendre avant relance', 1)
     link('Relancer ?', 'Fin sans relance', 1)
-    return dict(id='smartdigital-demo' if demo else 'smartdigital-final', name='SmartDigital — Démonstration 1 minute' if demo else 'SmartDigital — Parcours client J+3',
+    # Reserve in a committed Odoo RPC before any SMTP attempt.
+    def rpc(name, method, x, y, **params):
+        result = node(name, 'smartDigitalRpc', dict(method=method, leadId=leadid, **params), x, y,
+            credentials={'odooApi': {'id':'smartdigital-odoo','name':'SmartDigital Odoo'}})
+        nodes[-1]['type'] = 'CUSTOM.smartDigitalRpc'
+        return result
+    for kind, sender, confirm, guard in [
+        ('welcome', 'Bienvenue personnalis?e', 'Confirmer la bienvenue', 'Bienvenue n?cessaire ?'),
+        ('notification', 'Notifier les commerciaux', 'Confirmer la notification', 'Notification n?cessaire ?'),
+        ('followup', 'Relance personnalis?e', 'Confirmer la relance', 'Relancer ?')]:
+        reserve = 'Reserver ' + kind
+        allowed = 'Reservation obtenue ' + kind
+        reread = 'Relire avant SMTP ' + kind
+        eligible = 'Encore eligible ' + kind
+        unknown = 'Resultat SMTP inconnu ' + kind
+        rpc(reserve, 'sd_reserve_delivery', 1600, 600, kind=kind)
+        condition(allowed, 'Number.isInteger($json.result) && $json.result > 0', 1800, 600)
+        odoo(reread, 'get', ident=leadid, x=2000, y=600)
+        expression = '!!$json.id && $json.active && !$json.sd_opt_out'
+        if kind == 'followup': expression += ' && !$json.sd_handled && $json.probability < 100 && !!$json.sd_welcome_at'
+        condition(eligible, expression, 2200, 600)
+        connections[guard]['main'][0] = [dict(node=reserve,type='main',index=0)]
+        link(reserve, allowed); link(allowed, reread); link(reread, eligible); link(eligible, sender)
+        target = next(n for n in nodes if n['name'] == confirm)
+        target['type'] = 'CUSTOM.smartDigitalRpc'
+        target['parameters'] = dict(method='sd_finish_delivery',leadId=leadid,
+            reservationId="={{ $('" + reserve + "').first().json.result }}",outcome='sent')
+        next(n for n in nodes if n['name'] == sender)['onError'] = 'continueErrorOutput'
+        connections[sender]['main'] = [[dict(node=confirm,type='main',index=0)],[]]
+        rpc(unknown, 'sd_finish_delivery', 2400, 600,
+            reservationId="={{ $('" + reserve + "').first().json.result }}",outcome='unknown')
+        link(sender,unknown,1)
+    return dict(id='smartdigital-demo' if demo else 'smartdigital-final', name='SmartDigital â€” DÃ©monstration 1 minute' if demo else 'SmartDigital â€” Parcours client J+3',
         nodes=nodes, connections=connections, active=False, settings={'executionOrder': 'v1', 'timezone':'Africa/Casablanca', 'saveDataSuccessExecution':'none', 'saveDataErrorExecution':'none'}, pinData={})
 
 
@@ -118,4 +150,4 @@ if __name__ == '__main__':
         path = ROOT / 'workflows' / ('workflow_n8n_odoo_demo.json' if demo else 'workflow_n8n_odoo.json')
         path.parent.mkdir(exist_ok=True)
         path.write_text(json.dumps(build(demo), ensure_ascii=False, indent=2), encoding='utf-8')
-    print('Deux workflows générés.')
+    print('Deux workflows gÃ©nÃ©rÃ©s.')
