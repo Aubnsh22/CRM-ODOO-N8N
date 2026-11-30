@@ -61,29 +61,16 @@ def build(demo):
         'formFields': {'values': fields}, 'responseMode': 'onReceived',
         'options': {'buttonLabel': 'Envoyer ma demande'}}, 0, version=2.2,
         webhookId='smartdigital-demo' if demo else 'smartdigital')
-    node('Valider et normaliser', 'code', {'jsCode': """
-const f = $input.first().json;
-const full_name = String(f['Nom complet'] ?? '').trim();
-const email = String(f['E-mail'] ?? '').trim().toLowerCase();
-const company = String(f['Entreprise'] ?? '').trim();
-const service = String(f['Service demandé'] ?? '');
-const raw = f['Budget estimé (DH)'];
-const budget_mad = Number(raw);
-const urgency = f['Urgence'];
-if (!full_name || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) throw new Error('Nom ou e-mail invalide');
-if (raw === '' || raw == null || !Number.isFinite(budget_mad) || budget_mad < 0) throw new Error('Budget invalide');
-if (!['IA','Développement web','Application mobile','Conseil'].includes(service)) throw new Error('Service invalide');
-if (!['Urgent','Normal'].includes(urgency)) throw new Error('Urgence invalide');
-if (!f.submittedAt) throw new Error('Horodatage de soumission absent');
-return [{json:{submission_id: 'form-' + f.submittedAt + ':' + email, received_at: new Date(f.submittedAt).toISOString(),
-full_name, email, company, service, budget_mad, urgent:urgency==='Urgent', source:'formulaire web'}}];
-"""}, 240, version=2)
+    shared = (ROOT / 'scripts/scoring.js').read_text(encoding='utf-8').split("if (typeof module")[0]
+    node('Valider et normaliser', 'code', {
+        'jsCode': shared + "\nreturn [{json:normalizeSubmission($input.first().json)}];"
+    }, 240, version=2)
     create = dict(name="={{ $json.full_name + ' - ' + $json.service }}", type='lead', contact_name='={{ $json.full_name }}',
         email_from='={{ $json.email }}', partner_name='={{ $json.company }}', sd_submission_id='={{ $json.submission_id }}',
         sd_service='={{ $json.service }}', sd_budget='={{ $json.budget_mad }}', sd_urgent='={{ $json.urgent }}',
         sd_source='formulaire web', sd_received="={{ $json.received_at.replace('T',' ').slice(0,19) }}")
     odoo('Créer ou retrouver le lead', 'create', create, x=480)
-    scoring = (ROOT / 'scripts/scoring.js').read_text(encoding='utf-8').split("if (typeof module")[0]
+    scoring = shared
     scoring += "\nconst lead = $('Valider et normaliser').first().json; return [{json:{...lead, lead_id:$input.first().json.id, ...scoreLead(lead)}}];"
     node('Enrichir et scorer', 'code', {'jsCode': scoring}, 720, version=2)
     odoo('Sauvegarder la qualification', 'update', dict(sd_score='={{ $json.score }}', sd_category='={{ $json.category }}',
@@ -123,7 +110,7 @@ full_name, email, company, service, budget_mad, urgent:urgency==='Urgent', sourc
     link('Bienvenue nécessaire ?', 'Attendre avant relance', 1)
     link('Relancer ?', 'Fin sans relance', 1)
     return dict(id='smartdigital-demo' if demo else 'smartdigital-final', name='SmartDigital — Démonstration 1 minute' if demo else 'SmartDigital — Parcours client J+3',
-        nodes=nodes, connections=connections, active=False, settings={'executionOrder': 'v1', 'timezone':'Africa/Casablanca', 'saveDataSuccessExecution':'all', 'saveDataErrorExecution':'all'}, pinData={})
+        nodes=nodes, connections=connections, active=False, settings={'executionOrder': 'v1', 'timezone':'Africa/Casablanca', 'saveDataSuccessExecution':'none', 'saveDataErrorExecution':'none'}, pinData={})
 
 
 if __name__ == '__main__':
