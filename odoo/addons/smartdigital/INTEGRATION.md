@@ -50,9 +50,14 @@ both fictional messages accepted by Mailpit. This reproduces the workflow algori
 not an end-to-end execution of n8n.
 
 Limits: no production data migration, no live n8n RPC end-to-end acceptance, no external SMTP.
-The update test uses existing fictitious data in the new schema; an upgrade directly from
-an installed old release remains for common acceptance. Internal User is implied by the
+Direct upgrade from the module at the base SHA was also executed on saad_baseline:
+install old module, run upgrade_probe.py with SD_SEED=1, mount new module, run -u
+smartdigital with test tags, run upgrade_probe.py without SD_SEED. All five tests pass;
+archived identity, welcome timestamp, handled and opposition flags survive unchanged. Internal User is implied by the
 integration group for CRM/mail framework access; standard internal-user rights remain.
 The integration group grants no Sales manager or Settings role. Administrator reconciliation
 of unknown delivery is deliberately manual; no automatic resend/release endpoint is provided.
 Raw test logs stay in Docker and are not committed or attached.
+
+Final results: fresh installation 5 tests, 0 failures/errors; old-release upgrade 5 tests,
+0 failures/errors. Both concurrency probes and migration verification passed.
